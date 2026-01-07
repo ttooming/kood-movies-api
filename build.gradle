@@ -19,12 +19,23 @@ repositories {
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
-	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
-	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Spring Boot Web – REST API ja Tomcat
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // Spring Data JPA – töö andmebaasiga
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // SQLite JDBC driver
+    implementation 'org.xerial:sqlite-jdbc:3.45.1.0'
+
+    // Hibernate dialekt SQLite jaoks
+    implementation 'org.hibernate.orm:hibernate-community-dialects:6.4.4.Final'
+
+    // Testid
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
+
+
 
 tasks.named('test') {
 	useJUnitPlatform()
