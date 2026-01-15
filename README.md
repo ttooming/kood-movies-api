@@ -1,5 +1,4 @@
-```
-# 🎬 Movie API
+### 🎬 Movie API
 
 A Spring Boot–based REST API for managing movies, genres, and actors.  
 The project is built with clean architecture principles and uses **SQLite** as its database.  
@@ -34,7 +33,8 @@ The project emphasizes:
 
 ## 🧱 Project Structure
 
-```text
+```
+
 src/main/java/kood/mdb/
 ├─ MdbApplication.java          # Application entry point
 │
@@ -60,24 +60,25 @@ src/test/java/kood/mdb/
 
 ```
 
-🗄️ Database Configuration (SQLite)
+## 🗄️ Database Configuration (SQLite)
 
 This project uses SQLite as its database.
 
-📍 Where reviewers can find the configuration
+# 📍 Where reviewers can find the configuration
 
 All database configuration is located in the standard Spring Boot configuration file:
 
 ```
-## src/main/resources/application.properties
+
+src/main/resources/application.properties
 
 ```
 
-🔧 Key properties
+# 🔧 Key properties
+Typical configuration includes:
 
 ```
 
-## 
 spring.datasource.url=jdbc:sqlite:movie.db
 spring.datasource.driver-class-name=org.sqlite.JDBC
 spring.jpa.database-platform=org.hibernate.community.dialect.SQLiteDialect
@@ -87,24 +88,25 @@ spring.jpa.show-sql=true
 
 ```
 
-ℹ️ Important notes
+## ℹ️ Important notes
 
-The SQLite database file (movie.db) is created automatically when the application starts.
+* The SQLite database file (movie.db) is created automatically when the application starts.
 
-The database file itself is ignored in Git via .gitignore.
+* The database file itself is ignored in Git via .gitignore.
 
-No manual SQL setup is required for reviewers.
+* No manual SQL setup is required for reviewers.
 
 To verify the connection, reviewers can simply run:
+
 ```
-## 
+
 ./gradlew build
 
 ```
 
 A successful build confirms that the database configuration works correctly.
 
-🔁 CRUD Operations
+## 🔁 CRUD Operations
 
 The API follows standard REST conventions:
 
@@ -115,20 +117,23 @@ The API follows standard REST conventions:
 | PUT         | Update    | Update an existing resource    |
 | DELETE      | Delete    | Remove a resource              |
 
-⚠️ Error Handling & API Behavior
+## ⚠️ Error Handling & API Behavior
 
 The project uses a global exception handler to ensure consistent and clear API responses.
 
-Implemented rules
+# Implemented rules
 
-Resource not found → 404 NOT FOUND
+* Resource not found → 404 NOT FOUND
 
-Invalid request data → 400 BAD REQUEST
+* Invalid request data → 400 BAD REQUEST
 
-Conflict situations (later) → 409 CONFLICT
+* Conflict situations (later) → 409 CONFLICT
 
-Example error response
-## 
+
+## Example
+If a movie with a given ID does not exist:
+
+```
 
 {
   "timestamp": "2026-01-15T10:40:53",
@@ -137,52 +142,65 @@ Example error response
   "message": "Movie with id 5 not found"
 }
 
-🚀 Getting Started
-Prerequisites
+```
 
-Java 17 or newer
+## 🚀 Getting Started
 
-Gradle (wrapper included)
-## 
-Run the application
+# Prerequisites
+
+* Java 17 or newer
+
+* Gradle (wrapper included)
+
+# Run the application
+
+```
+
 ./gradlew bootRun
 
-Run tests
-## 
+```
+
+# Run tests
+
+```
+
 ./gradlew clean build
 
-🧪 Testing
+```
+
+## 🧪 Testing
 
 The project includes a basic context load test to verify that:
 
-Spring Boot starts correctly
+* Spring Boot starts correctly
 
-JPA configuration is valid
+* JPA configuration is valid
 
-SQLite connection works
+* SQLite connection works
 
 Additional tests can be added later as the project grows.
 
-🎓 Educational Context
+## 🎓 Educational Context
 
 This project is developed as part of the kood/Jõhvi coding program, which emphasizes:
 
-peer-to-peer learning
+* peer-to-peer learning
 
-project-based development
+* project-based development
 
-real-world backend practices
+* real-world backend practices
 
 Learn more at: https://kood.tech
 
-👥 Contributors
+## 👥 Contributors
 
-Heilika – Project setup, database configuration, exception handling
+* Heilika – Project setup, database configuration, exception handling
 
-Tanel – Entities, repositories, services, controllers
+* Tanel – Entities, repositories, services, controllers
 
-📄 License
+## 📄 License
 
 This is an educational project created for learning purposes.
+
 
 Built with ❤️ as part of the kood/Jõhvi program
