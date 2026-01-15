@@ -66,7 +66,7 @@ public class Movie {
         return duration;
     }
 
-    public Set<Genre> getGenre() {
+    public Set<Genre> getGenres() {
         return genres;
     }
 

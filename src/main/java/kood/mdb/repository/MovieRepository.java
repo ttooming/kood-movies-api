@@ -11,7 +11,7 @@ public interface MovieRepository extends JpaRepository<Movie, Long> { // long be
 
     List<Movie> findByReleaseYear(Integer releaseYear); // constants suitable for databases
 
-    List<Movie> findByActors_Id(Long actorId);
+    List<Movie> findByActors_Id(Long actor_Id);
 
     List<Movie> findByGenres_Id(Long genre_id);
 }
