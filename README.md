@@ -1,3 +1,4 @@
+```
 # 🎬 Movie API
 
 A Spring Boot–based REST API for managing movies, genres, and actors.  
@@ -57,6 +58,8 @@ src/main/resources/
 src/test/java/kood/mdb/
 └─ MdbApplicationTests.java     # Context load test
 
+```
+
 🗄️ Database Configuration (SQLite)
 
 This project uses SQLite as its database.
@@ -64,9 +67,15 @@ This project uses SQLite as its database.
 📍 Where reviewers can find the configuration
 
 All database configuration is located in the standard Spring Boot configuration file:
+
+```
 ## src/main/resources/application.properties
 
+```
+
 🔧 Key properties
+
+```
 
 ## 
 spring.datasource.url=jdbc:sqlite:movie.db
@@ -75,6 +84,8 @@ spring.jpa.database-platform=org.hibernate.community.dialect.SQLiteDialect
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
+
+```
 
 ℹ️ Important notes
 
@@ -85,8 +96,11 @@ The database file itself is ignored in Git via .gitignore.
 No manual SQL setup is required for reviewers.
 
 To verify the connection, reviewers can simply run:
+```
 ## 
 ./gradlew build
+
+```
 
 A successful build confirms that the database configuration works correctly.
 
