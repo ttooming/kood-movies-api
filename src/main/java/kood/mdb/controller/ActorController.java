@@ -1,5 +1,51 @@
 package kood.mdb.controller;
 
+import kood.mdb.entity.Actor;
+import kood.mdb.service.ActorService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/actors")
 public class ActorController {
 
+    private final ActorService actorService;
+
+    public ActorController(ActorService actorService) {
+        this.actorService = actorService;
+    }
+
+    // CREATE
+    @PostMapping
+    public Actor createActor(@RequestBody Actor actor) {
+        return actorService.createActor(actor);
+    }
+
+    // READ ALL
+    @GetMapping
+    public List<Actor> getAllActors() {
+        return actorService.fetchActorList();
+    }
+
+    // READ BY ID
+    @GetMapping("/{id}")
+    public Actor getActorById(@PathVariable Long id) {
+        return actorService.getActorById(id);
+    }
+
+    // UPDATE (PATCH)
+    @PatchMapping("/{id}")
+    public Actor updateActor(
+            @PathVariable Long id,
+            @RequestBody Actor actor
+    ) {
+        return actorService.updateActor(actor, id);
+    }
+
+    // DELETE
+    @DeleteMapping("/{id}")
+    public void deleteActor(@PathVariable Long id) {
+        actorService.deleteActor(id);
+    }
 }

@@ -1,56 +1,63 @@
 package kood.mdb.service;
 
-//Needed packages
-import kood.mdb.entity.Actor; //Package, where we derive our methods
+import kood.mdb.entity.Actor;
+import kood.mdb.exception.BadRequestException;
+import kood.mdb.exception.ResourceNotFoundException;
 import kood.mdb.repository.ActorRepository;
 import org.springframework.stereotype.Service;
-//Classes
+
 import java.util.List;
 
-@Service // annotation, which describes the type of code
+@Service
 public class ActorService {
 
-    private ActorRepository actorRepository;
+    private final ActorRepository actorRepository;
 
-    public ActorService(ActorRepository actorRepository) {// constructor injection
+    public ActorService(ActorRepository actorRepository) {
         this.actorRepository = actorRepository;
     }
 
-    // Creating method by saving
+    // CREATE
     public Actor createActor(Actor actor) {
+        if (actor == null || actor.getName() == null || actor.getName().isBlank()) {
+            throw new BadRequestException("Actor name must be provided");
+        }
         return actorRepository.save(actor);
     }
 
-    // Reading method
+    // READ ALL
     public List<Actor> fetchActorList() {
         return actorRepository.findAll();
     }
 
-    // Finding actor by ID
+    // READ BY ID
     public Actor getActorById(Long id) {
+        if (id == null) {
+            throw new BadRequestException("Actor ID must be provided");
+        }
+
         return actorRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Actor not found with ID:" + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Actor", id));
     }
 
-    // Update method (PATCH)
+    // UPDATE (PATCH)
     public Actor updateActor(Actor updatedActor, Long id) {
-        Actor existingActor = getActorById(id);// Finding the final base for update
+        Actor existingActor = getActorById(id);
 
-        // For actor name
         if (updatedActor.getName() != null && !updatedActor.getName().isBlank()) {
             existingActor.setName(updatedActor.getName());
         }
-        // For actor's birth date
+
         if (updatedActor.getBirthDate() != null) {
             existingActor.setBirthDate(updatedActor.getBirthDate());
         }
+
         return actorRepository.save(existingActor);
     }
 
-    // Delete operation
+    // DELETE
     public void deleteActor(Long id) {
-        Actor actor = getActorById(id);// finding actor from repository by id and saving as Actor in Actor class
-        actorRepository.delete(actor); // nothing is returned
+        Actor actor = getActorById(id);
+        actorRepository.delete(actor);
     }
-
 }

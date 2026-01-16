@@ -2,6 +2,8 @@ package kood.mdb.service;
 
 //Needed packages
 import kood.mdb.entity.Movie; //Package, where we derive methods
+import kood.mdb.exception.BadRequestException;
+import kood.mdb.exception.ResourceNotFoundException;
 import kood.mdb.entity.Genre;
 import kood.mdb.entity.Actor;
 import kood.mdb.repository.MovieRepository;
@@ -44,7 +46,7 @@ public class MovieService {
     // Filtering
     public List<Movie> getMoviesByReleaseYear(Integer releaseYear) {
         if (releaseYear == null) {
-            throw new IllegalArgumentException("Release year must be submitted");
+            throw new BadRequestException("Release year must be submitted");
         }
         return movieRepository.findByReleaseYear(releaseYear);
     }
@@ -60,10 +62,10 @@ public class MovieService {
     // Finding genre by ID
     public Movie getMovieById(Long id) {
         if (id == null) {
-            throw new IllegalArgumentException("Movie ID must be submitted");
+            throw new BadRequestException("Movie ID must be submitted");
         }
         return movieRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Genre was not found with ID:" + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Movie" , id));
     }
 
     public Set<Actor> getActorsForMovie(Long movieId) {

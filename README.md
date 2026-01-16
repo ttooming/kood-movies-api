@@ -69,7 +69,6 @@ This project uses SQLite as its database.
 All database configuration is located in the standard Spring Boot configuration file:
 
 ```
-
 src/main/resources/application.properties
 
 ```
