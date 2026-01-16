@@ -37,7 +37,7 @@ public class MovieService {
     }
 
     // Reading all method
-    public List<Movie> fetchGenreList() {
+    public List<Movie> fetchMovieList() {
         return movieRepository.findAll();
     }
 
@@ -57,7 +57,7 @@ public class MovieService {
         return movieRepository.findByActors_Id(actorId);
     }
 
-    // Finding genre by ID
+    // Finding movie by ID
     public Movie getMovieById(Long id) {
         if (id == null) {
             throw new IllegalArgumentException("Movie ID must be submitted");

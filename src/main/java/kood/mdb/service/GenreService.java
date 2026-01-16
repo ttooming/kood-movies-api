@@ -44,7 +44,7 @@ public class GenreService {
 
     // Delete operation
     public void deleteGenre(Long id) {
-        Genre genre = getGenreById(id);// finding actor from repository by id and saving as Actor in Actor class
+        Genre genre = getGenreById(id);// finding genre from repository by id and saving as Genre in Genre class
         genreRepository.delete(genre); // nothing is returned
     }
 }

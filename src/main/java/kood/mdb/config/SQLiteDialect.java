@@ -1,7 +1,7 @@
 package kood.mdb.config;
 
 import org.hibernate.dialect.Dialect;
-import java.sql.Types;
+//import java.sql.Types;
 
 public class SQLiteDialect extends Dialect {
 

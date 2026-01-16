@@ -19,6 +19,11 @@ http://localhost:8080
 siis kuvatakse:
 **"Hello World 👋 Movie API töötab"**
 
+## Kasklused
+.\gradlew clean build
+.\gradlew bootRun
+
+
 ## Tehtud muudatused
 - Täiendatud `build.gradle` faile SQLite ja Hibernate dialecti jaoks
 - Lisatud andmebaasi seadistused `application.properties` faili
@@ -26,8 +31,7 @@ siis kuvatakse:
 - Andmebaasifail asub projekti juurkaustas
 
 ## Järgmised sammud
-- Luua Movie entity
-- Lisada repository ja controller päris andmete jaoks
+- Lisada controller päris andmete jaoks
 - Testida endpoint’e Postmaniga
 - Vajadusel täpsustada projekti struktuuri
 
