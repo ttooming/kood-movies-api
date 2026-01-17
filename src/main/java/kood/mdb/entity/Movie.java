@@ -4,40 +4,42 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
 import java.util.HashSet;
 import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
-@Entity // data structure
+@JsonPropertyOrder({ "id", "title", "releaseYear", "duration" })
+@Entity
 @Table(name = "movies")
 public class Movie {
-    // Table, which owns all the connections
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Title cannot be empty")
+    @NotBlank(message = "Title must not be empty")
     @Column(nullable = false)
     private String title;
 
-    @NotNull(message = "Release year cannot be empty")
-    @Min(value = 1888)
+    @NotNull
+    @Min(value = 1888, message = "Release year must be valid")
     @Column(nullable = false)
     private Integer releaseYear;
 
     @NotNull
-    @Min(value = 1, message = "Duration must be")
+    @Min(value = 1, message = "Duration must be positive")
     @Column(nullable = false)
     private Integer duration;
 
-    // Movies main logic
-    @ManyToMany // Genres are portrayed in movies, movies divide to genres
+    @ManyToMany
     @JoinTable(name = "movie_genres", joinColumns = @JoinColumn(name = "movie_id"), inverseJoinColumns = @JoinColumn(name = "genre_id"))
-
     private Set<Genre> genres = new HashSet<>();
 
-    @ManyToMany // Actors appear in movies, movies comprise of actors
+    @ManyToMany
     @JoinTable(name = "movie_actors", joinColumns = @JoinColumn(name = "movie_id"), inverseJoinColumns = @JoinColumn(name = "actor_id"))
-
+    @JsonIgnore
     private Set<Actor> actors = new HashSet<>();
 
     protected Movie() {
@@ -49,8 +51,7 @@ public class Movie {
         this.duration = duration;
     }
 
-    // Retrieving data
-    public Long getID() {
+    public Long getId() {
         return id;
     }
 
@@ -74,7 +75,6 @@ public class Movie {
         return actors;
     }
 
-    // Submitting data
     public void setTitle(String title) {
         this.title = title;
     }

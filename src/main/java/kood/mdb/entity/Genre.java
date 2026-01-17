@@ -11,7 +11,10 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;// Non-JPA or SpringBoot API
 import java.util.HashSet;
 import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
+@JsonPropertyOrder({ "id", "name" })
 @Entity
 @Table(name = "genres")
 public class Genre {
@@ -25,6 +28,7 @@ public class Genre {
     private String name;
 
     @ManyToMany(mappedBy = "genres") // Movies can be part of multible genres, genres comprise of movies
+    @JsonIgnore
     private Set<Movie> movies = new HashSet<>(); // pair of key and name of film
 
     protected Genre() {

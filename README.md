@@ -69,7 +69,6 @@ This project uses SQLite as its database.
 All database configuration is located in the standard Spring Boot configuration file:
 
 ```
-
 src/main/resources/application.properties
 
 ```
@@ -152,19 +151,19 @@ If a movie with a given ID does not exist:
 
 * Gradle (wrapper included)
 
+# Run build and tests
+
+```
+
+./gradlew clean build
+
+```
+
 # Run the application
 
 ```
 
 ./gradlew bootRun
-
-```
-
-# Run tests
-
-```
-
-./gradlew clean build
 
 ```
 

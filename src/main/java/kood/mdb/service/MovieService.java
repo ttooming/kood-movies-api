@@ -2,7 +2,9 @@ package kood.mdb.service;
 
 //Needed packages
 import kood.mdb.entity.Movie; //Package, where we derive methods
-import kood.mdb.entity.Genre;
+import kood.mdb.exception.BadRequestException;
+import kood.mdb.exception.ResourceNotFoundException;
+//import kood.mdb.entity.Genre;
 import kood.mdb.entity.Actor;
 import kood.mdb.repository.MovieRepository;
 import kood.mdb.repository.GenreRepository;
@@ -17,22 +19,22 @@ public class MovieService {
 
     // Final as end
     private final MovieRepository movieRepository;
-    private final GenreRepository genreRepository;
-    private final ActorRepository actorRepository;
+    // private final GenreRepository genreRepository;
+    // private final ActorRepository actorRepository;
 
     public MovieService(MovieRepository movieRepository, GenreRepository genreRepository,
             ActorRepository actorRepository) {// constructor injection
         this.movieRepository = movieRepository;
-        this.genreRepository = genreRepository;
-        this.actorRepository = actorRepository;
+        // this.genreRepository = genreRepository;
+        // this.actorRepository = actorRepository;
     }
 
     // Creating method by saving
     public Movie createMovie(Movie movie, Set<Long> genreIds, Set<Long> actorIds) {
-        Set<Genre> genres = Set.copyOf(genreRepository.findAllById(genreIds));
-        Set<Actor> actors = Set.copyOf(actorRepository.findAllById(actorIds));
-        movie.getGenres().addAll(genres);
-        movie.getActors().addAll(actors);
+        // Set<Genre> genres = Set.copyOf(genreRepository.findAllById(genreIds));
+        // Set<Actor> actors = Set.copyOf(actorRepository.findAllById(actorIds));
+        // movie.getGenres().addAll(genres);
+        // movie.getActors().addAll(actors);
         return movieRepository.save(movie);
     }
 
@@ -44,7 +46,7 @@ public class MovieService {
     // Filtering
     public List<Movie> getMoviesByReleaseYear(Integer releaseYear) {
         if (releaseYear == null) {
-            throw new IllegalArgumentException("Release year must be submitted");
+            throw new BadRequestException("Release year must be submitted");
         }
         return movieRepository.findByReleaseYear(releaseYear);
     }
@@ -60,19 +62,20 @@ public class MovieService {
     // Finding movie by ID
     public Movie getMovieById(Long id) {
         if (id == null) {
-            throw new IllegalArgumentException("Movie ID must be submitted");
+            throw new BadRequestException("Movie ID must be submitted");
         }
         return movieRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Genre was not found with ID:" + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Movie", id));
     }
 
+    // All actors in specific movie
     public Set<Actor> getActorsForMovie(Long movieId) {
         Movie movie = getMovieById(movieId); // gets particular movie first
         return movie.getActors(); // returns actors with method from Actors.java
     }
 
     // Update method (PATCH)
-    public Movie updateMovie(Movie updateMovie, Long id) {
+    public Movie updateMovie(Long id, Movie updateMovie) {
         Movie existingMovie = getMovieById(id);// Finding the final base for update
         // For movie name
         if (updateMovie.getTitle() != null && !updateMovie.getTitle().isBlank()) {

@@ -15,7 +15,10 @@ import jakarta.validation.constraints.Past;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
+@JsonPropertyOrder({ "id", "name", "birthDate", "movies" })
 @Entity
 @Table(name = "actors")
 public class Actor {
@@ -33,6 +36,7 @@ public class Actor {
     private LocalDate birthDate;// using Java own API for birthdate
 
     @ManyToMany(mappedBy = "actors") // Movies can have many actors, actors appear in different movies
+    @JsonIgnore
     private Set<Movie> movies = new HashSet<>(); // pair of key and name of film, for NPE
 
     // Could not be inserted with other methods

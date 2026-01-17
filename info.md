@@ -14,12 +14,11 @@ baasi tööle saamisest kuni päris API endpointideni.
 - Lisatud on lihtne `HelloController`, et kontrollida,
   kas API töötab brauseris
 
-Kui avada:
+Baas URL:
 http://localhost:8080  
-siis kuvatakse:
-**"Hello World 👋 Movie API töötab"**
 
 ## Kasklused
+./gradlew build
 .\gradlew clean build
 .\gradlew bootRun
 
