@@ -4,12 +4,16 @@ package kood.mdb.service;
 import kood.mdb.entity.Movie; //Package, where we derive methods
 import kood.mdb.exception.BadRequestException;
 import kood.mdb.exception.ResourceNotFoundException;
-//import kood.mdb.entity.Genre;
+import kood.mdb.entity.Genre;
 import kood.mdb.entity.Actor;
 import kood.mdb.repository.MovieRepository;
 import kood.mdb.repository.GenreRepository;
 import kood.mdb.repository.ActorRepository;
 import org.springframework.stereotype.Service;
+
+import jakarta.transaction.Transactional;
+
+import java.util.HashSet;
 //Classes
 import java.util.List;
 import java.util.Set;
@@ -19,22 +23,31 @@ public class MovieService {
 
     // Final as end
     private final MovieRepository movieRepository;
-    // private final GenreRepository genreRepository;
-    // private final ActorRepository actorRepository;
+    private final GenreRepository genreRepository;
+    private final ActorRepository actorRepository;
+    private final GenreService genreService;
+    private final ActorService actorService;
 
     public MovieService(MovieRepository movieRepository, GenreRepository genreRepository,
-            ActorRepository actorRepository) {// constructor injection
+            ActorRepository actorRepository, GenreService genreService,
+            ActorService actorService) {// constructor injection
         this.movieRepository = movieRepository;
-        // this.genreRepository = genreRepository;
-        // this.actorRepository = actorRepository;
+        this.genreRepository = genreRepository;
+        this.actorRepository = actorRepository;
+        this.genreService = genreService;
+        this.actorService = actorService;
     }
 
     // Creating method by saving
     public Movie createMovie(Movie movie, Set<Long> genreIds, Set<Long> actorIds) {
-        // Set<Genre> genres = Set.copyOf(genreRepository.findAllById(genreIds));
-        // Set<Actor> actors = Set.copyOf(actorRepository.findAllById(actorIds));
-        // movie.getGenres().addAll(genres);
-        // movie.getActors().addAll(actors);
+        if (genreIds != null && !genreIds.isEmpty()) {
+            Set<Genre> genres = new HashSet<>(genreRepository.findAllById(genreIds));
+            movie.getGenres().addAll(genres);
+        }
+        if (actorIds != null && !actorIds.isEmpty()) {
+            Set<Actor> actors = new HashSet<>(actorRepository.findAllById(actorIds));
+            movie.getActors().addAll(actors);
+        }
         return movieRepository.save(movie);
     }
 
@@ -90,6 +103,26 @@ public class MovieService {
             existingMovie.setDuration(updateMovie.getDuration());
         }
         return movieRepository.save(existingMovie);
+    }
+
+    // Update genres (PATCH)
+    @Transactional
+    public Movie addGenreToMovie(Long movieId, Long genreId) {
+        Movie movie = getMovieById(movieId);
+        Genre genre = genreService.getGenreById(genreId);
+        movie.getGenres().add(genre);
+        genre.getMovies().add(movie);
+        return movieRepository.save(movie);
+    }
+
+    // Update actors (PATCH)
+    @Transactional
+    public Movie addActorToMovie(Long movieId, Long actorId) {
+        Movie movie = getMovieById(movieId);
+        Actor actor = actorService.getActorById(actorId);
+        movie.getActors().add(actor);
+        actor.getMovies().add(movie);
+        return movieRepository.save(movie);
     }
 
     // Delete operation

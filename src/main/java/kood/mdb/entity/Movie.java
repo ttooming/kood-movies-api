@@ -8,9 +8,8 @@ import jakarta.validation.constraints.NotNull;
 import java.util.HashSet;
 import java.util.Set;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
-@JsonPropertyOrder({ "id", "title", "releaseYear", "duration" })
+@JsonPropertyOrder({ "id", "title", "releaseYear", "duration", "genres", "actors" })
 @Entity
 @Table(name = "movies")
 public class Movie {
@@ -39,7 +38,6 @@ public class Movie {
 
     @ManyToMany
     @JoinTable(name = "movie_actors", joinColumns = @JoinColumn(name = "movie_id"), inverseJoinColumns = @JoinColumn(name = "actor_id"))
-    @JsonIgnore
     private Set<Actor> actors = new HashSet<>();
 
     protected Movie() {

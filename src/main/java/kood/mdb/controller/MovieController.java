@@ -2,9 +2,9 @@ package kood.mdb.controller;
 
 import kood.mdb.entity.Movie;
 import kood.mdb.service.MovieService;
-
-import org.springframework.web.bind.annotation.DeleteMapping;
 //Spring Boot imports
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -42,9 +42,18 @@ public class MovieController {
     }
 
     // Get movie by ID
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public Movie getMovieById(@PathVariable Long id) {
         return movieService.getMovieById(id);
+    }
+
+    // Get movies by year
+    @GetMapping("/movies")
+    public List<Movie> getMoviesByYear(@RequestParam(name = "year", required = false) Integer year) {
+        if (year != null) {
+            return movieService.getMoviesByReleaseYear(year);
+        }
+        return movieService.fetchMovieList();
     }
 
     // Updating (PATCH)
@@ -53,9 +62,27 @@ public class MovieController {
         return movieService.updateMovie(id, movie);
     }
 
+    // Updating genres (PATCH)
+    @PatchMapping("/movies/{movieId}/genres/{genreId}")
+    public ResponseEntity<Movie> addGenreToMovie(
+            @PathVariable Long movieId,
+            @PathVariable Long genreId) {
+        Movie updated = movieService.addGenreToMovie(movieId, genreId);
+        return ResponseEntity.ok(updated);
+    }
+
+    // Updating actors (PATCH)
+    @PatchMapping("/movies/{movieId}/actors/{actorId}")
+    public ResponseEntity<Movie> addActorToMovie(
+            @PathVariable Long movieId,
+            @PathVariable Long actorId) {
+        Movie updated = movieService.addActorToMovie(movieId, actorId);
+        return ResponseEntity.ok(updated);
+    }
+
     // Deletion
     @DeleteMapping("/{id}")
-    public void deleteMovieById(Long id) {
+    public void deleteMovieById(@PathVariable Long id) {
         movieService.deleteMovie(id);
     }
 }
