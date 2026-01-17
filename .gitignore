@@ -39,4 +39,4 @@ out/
 .vscode/
 
 # SQLite databases
-
+.db
