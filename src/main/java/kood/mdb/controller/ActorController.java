@@ -2,6 +2,8 @@ package kood.mdb.controller;
 
 import kood.mdb.entity.Actor;
 import kood.mdb.service.ActorService;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
@@ -20,6 +22,7 @@ public class ActorController {
 
     // CREATE
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Actor createActor(@RequestBody @Valid Actor actor) {
         return actorService.createActor(actor);
     }
@@ -46,6 +49,7 @@ public class ActorController {
 
     // DELETE
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteActor(@PathVariable Long id) {
         actorService.deleteActor(id);
     }

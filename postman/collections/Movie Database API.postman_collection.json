@@ -15,43 +15,6 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/actors?name=\"Mait\"",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "actors"
-              ],
-              "query": [
-                {
-                  "key": "name",
-                  "value": "\"Mait\"",
-                  "uuid": "9a3a5b91-3b60-45d3-ae3f-cc721e29f9f7"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Create entity",
-          "id": "51aa2c62-13c7-40de-aaee-bc19ae717e54",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Paavi Eelmaa\",\r\n    \"birthDate\": \"1998-07-08\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
               "raw": "http://localhost:8080/api/actors",
               "protocol": "http",
               "host": [
@@ -67,14 +30,14 @@
           "response": []
         },
         {
-          "name": "Update entity",
-          "id": "af9f899f-897a-4645-8ca8-cb377c810636",
+          "name": "Create entity",
+          "id": "51aa2c62-13c7-40de-aaee-bc19ae717e54",
           "request": {
-            "method": "PATCH",
+            "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n   \"birthDate\": \"1971-06-15\"\r\n}\r\n        ",
+              "raw": "{\r\n    \"name\": \"Enn Klooren\",\r\n    \"birthDate\": \"1940-06-21\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -82,7 +45,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/actors/31",
+              "raw": "http://localhost:8080/api/actors/82",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -91,7 +54,38 @@
               "path": [
                 "api",
                 "actors",
-                "31"
+                "82"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update entity",
+          "id": "af9f899f-897a-4645-8ca8-cb377c810636",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 70,\r\n   \"name\": \"Enn KloorenTEST\"\r\n}\r\n        ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/actors/82",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors",
+                "82"
               ]
             }
           },
@@ -241,37 +235,9 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "http://localhost:8080/api/movies?year=2008",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "movies"
-              ],
-              "query": [
-                {
-                  "key": "year",
-                  "value": "2008",
-                  "uuid": "b6ead512-c46c-4da2-8ef4-c2a5ac950dd1"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Create entity",
-          "id": "13794267-5059-490e-8f05-08b7a2fc8271",
-          "request": {
-            "method": "POST",
-            "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"title\": \"Mis siin on\",\r\n  \"releaseYear\": 2006,\r\n  \"duration\": 96\r\n}",
+              "raw": "",
               "options": {
                 "raw": {
                   "language": "json"
@@ -291,102 +257,175 @@
               ]
             }
           },
-          "response": [],
+          "response": []
+        },
+        {
+          "name": "Create entity",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
+                "id": "8aebd646-1b67-4c92-975c-1c045bd50a48",
                 "exec": [
-                  "// Parse request body for comparison",
-                  "const requestBody = JSON.parse(pm.request.body.raw);",
-                  "",
-                  "// 1. Status code is 200 or 201",
-                  "pm.test(\"Status code is 200 or 201\", function () {",
-                  "    pm.expect(pm.response.code, \"Expected status 200 or 201 for successful creation\").to.be.oneOf([200, 201]);",
-                  "});",
-                  "",
-                  "// 2. Response has JSON body",
-                  "pm.test(\"Response has JSON body\", function () {",
-                  "    pm.expect(pm.response.headers.get(\"Content-Type\"), \"Response should have Content-Type header\").to.exist;",
-                  "    const contentType = pm.response.headers.get(\"Content-Type\");",
-                  "    pm.expect(contentType.toLowerCase(), \"Content-Type should indicate JSON\").to.include(\"application/json\");",
-                  "    pm.response.to.be.json;",
-                  "});",
-                  "",
-                  "// 9. Content-Type header includes 'application/json'",
-                  "pm.test(\"Content-Type header includes 'application/json'\", function () {",
-                  "    const contentType = pm.response.headers.get(\"Content-Type\");",
-                  "    pm.expect(contentType, \"Content-Type header should be present\").to.exist;",
-                  "    pm.expect(contentType.toLowerCase(), \"Content-Type should be application/json\").to.include(\"application/json\");",
-                  "});",
-                  "",
-                  "// 8. Response time under 2000ms",
-                  "pm.test(\"Response time is under 2000ms\", function () {",
-                  "    pm.expect(pm.response.responseTime, \"Response took longer than 2000ms\").to.be.below(2000);",
-                  "});",
-                  "",
-                  "// Parse JSON response for remaining tests",
-                  "const jsonData = pm.response.json();",
-                  "",
-                  "// 3. Contains 'id' as integer > 0",
-                  "pm.test(\"Response contains 'id' as integer greater than 0\", function () {",
-                  "    pm.expect(jsonData, \"Response should have 'id' property\").to.have.property(\"id\");",
-                  "    pm.expect(jsonData.id, \"'id' should be a number\").to.be.a(\"number\");",
-                  "    pm.expect(Number.isInteger(jsonData.id), \"'id' should be an integer, got: \" + jsonData.id).to.be.true;",
-                  "    pm.expect(jsonData.id, \"'id' should be greater than 0, got: \" + jsonData.id).to.be.above(0);",
-                  "});",
-                  "",
-                  "// 4. 'title' matches request body title",
-                  "pm.test(\"'title' matches request body title\", function () {",
-                  "    pm.expect(jsonData, \"Response should have 'title' property\").to.have.property(\"title\");",
-                  "    pm.expect(jsonData.title, \"'title' should match request body. Expected: '\" + requestBody.title + \"', Got: '\" + jsonData.title + \"'\").to.eql(requestBody.title);",
-                  "});",
-                  "",
-                  "// 5. 'releaseYear' equals request body releaseYear and is reasonable (>=1888 and <= current year)",
-                  "pm.test(\"'releaseYear' equals request body and is reasonable (1888 to current year)\", function () {",
-                  "    const currentYear = new Date().getFullYear();",
-                  "    pm.expect(jsonData, \"Response should have 'releaseYear' property\").to.have.property(\"releaseYear\");",
-                  "    pm.expect(jsonData.releaseYear, \"'releaseYear' should be a number\").to.be.a(\"number\");",
-                  "    pm.expect(jsonData.releaseYear, \"'releaseYear' should match request body. Expected: \" + requestBody.releaseYear + \", Got: \" + jsonData.releaseYear).to.eql(requestBody.releaseYear);",
-                  "    pm.expect(jsonData.releaseYear, \"'releaseYear' should be >= 1888 (first film year), got: \" + jsonData.releaseYear).to.be.at.least(1888);",
-                  "    pm.expect(jsonData.releaseYear, \"'releaseYear' should be <= current year (\" + currentYear + \"), got: \" + jsonData.releaseYear).to.be.at.most(currentYear);",
-                  "});",
-                  "",
-                  "// 6. 'duration' is positive integer",
-                  "pm.test(\"'duration' is a positive integer\", function () {",
-                  "    pm.expect(jsonData, \"Response should have 'duration' property\").to.have.property(\"duration\");",
-                  "    pm.expect(jsonData.duration, \"'duration' should be a number\").to.be.a(\"number\");",
-                  "    pm.expect(Number.isInteger(jsonData.duration), \"'duration' should be an integer, got: \" + jsonData.duration).to.be.true;",
-                  "    pm.expect(jsonData.duration, \"'duration' should be positive, got: \" + jsonData.duration).to.be.above(0);",
-                  "});",
-                  "",
-                  "// 7. Optional 'genres' if present is an array of strings",
-                  "pm.test(\"'genres' if present is an array of strings\", function () {",
-                  "    if (jsonData.hasOwnProperty(\"genres\")) {",
-                  "        pm.expect(jsonData.genres, \"'genres' should be an array\").to.be.an(\"array\");",
-                  "        jsonData.genres.forEach(function(genre, index) {",
-                  "            pm.expect(typeof genre, \"'genres[\" + index + \"]' should be a string, got: \" + typeof genre).to.eql(\"string\");",
-                  "        });",
-                  "    } else {",
-                  "        // genres is optional, test passes if not present",
-                  "        pm.expect(true, \"'genres' field is optional and not present\").to.be.true;",
-                  "    }",
+                  "// 1. Status is 200 or 201\r",
+                  "pm.test(\"Status code is 200 or 201\", function () {\r",
+                  "    pm.expect(pm.response.code, \"Expected status 200 or 201\").to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "// 2. Response has JSON body and proper Content-Type\r",
+                  "pm.test(\"Response has JSON Content-Type header\", function () {\r",
+                  "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+                  "    pm.expect(\r",
+                  "        contentType.toLowerCase(),\r",
+                  "        `Expected Content-Type to include application/json but got '${contentType}'`\r",
+                  "    ).to.include(\"application/json\");\r",
+                  "});\r",
+                  "\r",
+                  "let json;\r",
+                  "pm.test(\"Response body is valid JSON\", function () {\r",
+                  "    try {\r",
+                  "        json = pm.response.json();\r",
+                  "        pm.expect(json, \"Response JSON should be an object\").to.be.an(\"object\");\r",
+                  "    } catch (e) {\r",
+                  "        pm.expect.fail(\"Response body is not valid JSON: \" + e.message);\r",
+                  "    }\r",
+                  "});\r",
+                  "\r",
+                  "// 3. Response contains id field as integer > 0\r",
+                  "pm.test(\"Response contains 'id' as integer > 0\", function () {\r",
+                  "    pm.expect(json, \"Response JSON should have 'id' field\").to.have.property(\"id\");\r",
+                  "    pm.expect(json.id, \"'id' should be a number\").to.be.a(\"number\");\r",
+                  "    pm.expect(Number.isInteger(json.id), \"'id' should be an integer\").to.be.true;\r",
+                  "    pm.expect(json.id, \"'id' should be greater than 0\").to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "// Helper: get request body values (works for raw JSON)\r",
+                  "function getRequestBodyJson() {\r",
+                  "    try {\r",
+                  "        if (pm.request.body && pm.request.body.mode === \"raw\") {\r",
+                  "            return JSON.parse(pm.request.body.raw || \"{}\");\r",
+                  "        }\r",
+                  "    } catch (e) {\r",
+                  "        // Ignore parse errors; tests will fail with clear messages below\r",
+                  "    }\r",
+                  "    return {};\r",
+                  "}\r",
+                  "\r",
+                  "const reqBody = getRequestBodyJson();\r",
+                  "\r",
+                  "// 4. 'title' matches request body title\r",
+                  "pm.test(\"'title' in response matches request body\", function () {\r",
+                  "    if (!reqBody.title) {\r",
+                  "        pm.expect.fail(\"Request body did not contain 'title', cannot compare.\");\r",
+                  "    }\r",
+                  "    pm.expect(json, \"Response JSON should have 'title' field\").to.have.property(\"title\");\r",
+                  "    pm.expect(\r",
+                  "        json.title,\r",
+                  "        `Expected response title '${json.title}' to equal request title '${reqBody.title}'`\r",
+                  "    ).to.eql(reqBody.title);\r",
+                  "});\r",
+                  "\r",
+                  "// 5. 'releaseYear' equals request body and is reasonable\r",
+                  "pm.test(\"'releaseYear' matches request body and is within a reasonable range\", function () {\r",
+                  "    if (typeof reqBody.releaseYear === \"undefined\") {\r",
+                  "        pm.expect.fail(\"Request body did not contain 'releaseYear', cannot compare.\");\r",
+                  "    }\r",
+                  "\r",
+                  "    pm.expect(json, \"Response JSON should have 'releaseYear' field\")\r",
+                  "        .to.have.property(\"releaseYear\");\r",
+                  "\r",
+                  "    pm.expect(json.releaseYear, \"'releaseYear' should be a number\")\r",
+                  "        .to.be.a(\"number\");\r",
+                  "\r",
+                  "    const currentYear = new Date().getFullYear();\r",
+                  "    pm.expect(\r",
+                  "        json.releaseYear,\r",
+                  "        \"releaseYear should not be before 1888 (earliest films)\"\r",
+                  "    ).to.be.at.least(1888);\r",
+                  "\r",
+                  "    pm.expect(\r",
+                  "        json.releaseYear,\r",
+                  "        `releaseYear should not be after current year (${currentYear})`\r",
+                  "    ).to.be.at.most(currentYear);\r",
+                  "\r",
+                  "    pm.expect(\r",
+                  "        json.releaseYear,\r",
+                  "        `Expected response releaseYear '${json.releaseYear}' to equal request '${reqBody.releaseYear}'`\r",
+                  "    ).to.eql(reqBody.releaseYear);\r",
+                  "});\r",
+                  "\r",
+                  "// 6. 'duration' is a positive integer\r",
+                  "pm.test(\"'duration' is a positive integer\", function () {\r",
+                  "    pm.expect(json, \"Response JSON should have 'duration' field\")\r",
+                  "        .to.have.property(\"duration\");\r",
+                  "\r",
+                  "    pm.expect(json.duration, \"'duration' should be a number\")\r",
+                  "        .to.be.a(\"number\");\r",
+                  "\r",
+                  "    pm.expect(\r",
+                  "        Number.isInteger(json.duration),\r",
+                  "        \"'duration' should be an integer (minutes)\"\r",
+                  "    ).to.be.true;\r",
+                  "\r",
+                  "    pm.expect(\r",
+                  "        json.duration,\r",
+                  "        \"'duration' should be greater than 0\"\r",
+                  "    ).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "// 7. 'genres' if present is an array of strings\r",
+                  "pm.test(\"'genres' if present is an array of strings\", function () {\r",
+                  "    if (typeof json.genres === \"undefined\" || json.genres === null) {\r",
+                  "        pm.expect(true).to.be.true; // optional; nothing to validate\r",
+                  "        return;\r",
+                  "    }\r",
+                  "\r",
+                  "    pm.expect(\r",
+                  "        Array.isArray(json.genres),\r",
+                  "        \"'genres' should be an array when present\"\r",
+                  "    ).to.be.true;\r",
+                  "\r",
+                  "    json.genres.forEach((g, index) => {\r",
+                  "        pm.expect(\r",
+                  "            typeof g === \"string\",\r",
+                  "            `genres[${index}] should be a string, but got '${typeof g}'`\r",
+                  "        ).to.be.true;\r",
+                  "    });\r",
+                  "});\r",
+                  "\r",
+                  "// 8. Response time under 2000ms\r",
+                  "pm.test(\"Response time is under 2000ms\", function () {\r",
+                  "    pm.expect(\r",
+                  "        pm.response.responseTime,\r",
+                  "        `Expected response time < 2000ms but got ${pm.response.responseTime}ms`\r",
+                  "    ).to.be.below(2000);\r",
                   "});"
-                ]
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "f2fb8cf3-b5bd-45af-9f4d-be36ca9b0e9d",
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
-          ]
-        },
-        {
-          "name": "Update entity",
-          "id": "14256b73-29b4-4895-89a8-de56b9f7a5bc",
+          ],
+          "id": "13794267-5059-490e-8f05-08b7a2fc8271",
           "request": {
-            "method": "PATCH",
+            "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"title\": \"118\",\r\n    \"releaseYear\": 1918,\r\n    \"duration\": 118\r\n}",
+              "raw": "{\r\n    \"title\": \"Kormoranid\",\r\n    \"releaseYear\": 2011,\r\n    \"duration\": 115\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -394,7 +433,82 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/movies/4",
+              "raw": "http://localhost:8080/api/movies",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update entity",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "17f6b42c-af01-4955-8cf4-12059a26fa83",
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "4b97bc5c-dfbb-421b-a236-4296ecfc5fd0",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const json = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Movie has id\", () => {\r",
+                  "    pm.expect(json.id).to.be.a(\"number\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Genres updated\", () => {\r",
+                  "    pm.expect(json.genres).to.be.an(\"array\");\r",
+                  "    pm.expect(json.genres.length).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Actors updated\", () => {\r",
+                  "    pm.expect(json.actors).to.be.an(\"array\");\r",
+                  "    pm.expect(json.actors.length).to.be.above(0);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "id": "14256b73-29b4-4895-89a8-de56b9f7a5bc",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"actors\": [\r\n        {\r\n            \"id\": 10,\r\n            \"name\": \"Jan Uuspõld\"\r\n        },\r\n        {\r\n            \"id\": 11,\r\n            \"name\": \"Mait Malmsten\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/movies/3\n",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -403,7 +517,7 @@
               "path": [
                 "api",
                 "movies",
-                "4"
+                "3\n"
               ]
             }
           },

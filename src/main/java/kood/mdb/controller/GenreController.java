@@ -2,6 +2,8 @@ package kood.mdb.controller;
 
 import kood.mdb.entity.Genre;
 import kood.mdb.service.GenreService;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
@@ -20,6 +22,7 @@ public class GenreController {
 
     // CREATE
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Genre createGenre(@RequestBody @Valid Genre genre) {
         return genreService.createGenre(genre);
     }
@@ -46,6 +49,7 @@ public class GenreController {
 
     // DELETE
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteGenre(@PathVariable Long id) {
         genreService.deleteGenre(id);
     }

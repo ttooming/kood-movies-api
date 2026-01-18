@@ -88,7 +88,8 @@ public class MovieService {
     }
 
     // Update method (PATCH)
-    public Movie updateMovie(Long id, Movie updateMovie) {
+    public Movie updateMovie(Long id, Movie updateMovie, Set<Long> genreIds, Set<Long> actorIds) {
+
         Movie existingMovie = getMovieById(id);// Finding the final base for update
         // For movie name
         if (updateMovie.getTitle() != null && !updateMovie.getTitle().isBlank()) {
@@ -101,6 +102,16 @@ public class MovieService {
         // For duration
         if (updateMovie.getDuration() != null) {
             existingMovie.setDuration(updateMovie.getDuration());
+        }
+        // For genres
+        if (genreIds != null) {
+            existingMovie.getGenres().clear();
+            existingMovie.getGenres().addAll(genreRepository.findAllById(genreIds));
+        }
+        // For actors
+        if (actorIds != null) {
+            existingMovie.getActors().clear();
+            existingMovie.getActors().addAll(actorRepository.findAllById(actorIds));
         }
         return movieRepository.save(existingMovie);
     }
