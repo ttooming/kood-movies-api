@@ -82,6 +82,7 @@ public class MovieService {
     }
 
     // All actors in specific movie
+    @Transactional
     public Set<Actor> getActorsForMovie(Long movieId) {
         Movie movie = getMovieById(movieId); // gets particular movie first
         return movie.getActors(); // returns actors with method from Actors.java
@@ -127,13 +128,23 @@ public class MovieService {
     }
 
     // Update actors (PATCH)
+
     @Transactional
     public Movie addActorToMovie(Long movieId, Long actorId) {
-        Movie movie = getMovieById(movieId);
-        Actor actor = actorService.getActorById(actorId);
-        movie.getActors().add(actor);
-        actor.getMovies().add(movie);
-        return movieRepository.save(movie);
+        Movie movie = movieRepository.findById(movieId)
+            .orElseThrow(() -> new ResourceNotFoundException("Movie not found with id " + movieId));
+
+    Actor actor = actorRepository.findById(actorId)
+            .orElseThrow(() -> new ResourceNotFoundException("Actor not found with id " + actorId));
+
+    // väldi duplikaate
+    if (movie.getActors().contains(actor)) {
+        throw new BadRequestException("Actor already added to this movie");
+    }
+
+    movie.getActors().add(actor);
+
+    return movieRepository.save(movie);
     }
 
     // Delete operation

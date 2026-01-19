@@ -85,6 +85,13 @@ public class MovieController {
         return ResponseEntity.ok(updated);
     }
 
+
+    @GetMapping("/{id}/actors")
+public Set<kood.mdb.entity.Actor> getActorsForMovie(@PathVariable Long id) {
+    return movieService.getActorsForMovie(id);
+}
+
+
     // Deletion
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT) // Right response code
