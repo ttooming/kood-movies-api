@@ -4,7 +4,6 @@ A Spring Boot–based REST API for managing movies, genres, and actors.
 The project is built with clean architecture principles and uses **SQLite** as its database.  
 It is designed for educational purposes as part of the **kood/Jõhvi** program, focusing on correctness, clarity, and reviewer-friendly structure.
 
----
 
 ## 📖 Overview
 
@@ -18,7 +17,6 @@ The project emphasizes:
 * correct HTTP status codes  
 * separation of concerns (controller / service / repository)
 
----
 
 ## 🎯 Project Goals
 
@@ -29,7 +27,6 @@ The project emphasizes:
 * Follow clean code and architecture principles
 * Make the project easy to review and understand
 
----
 
 ## 🧱 Project Structure
 
@@ -93,19 +90,37 @@ spring.jpa.show-sql=true
 
 * The database file itself is ignored in Git via .gitignore.
 
-* No manual SQL setup is required for reviewers.
+* Reviewers **do not need to create or import any database manually**.
 
-To verify the connection, reviewers can simply run:
+* Hibernate automatically creates and updates the database schema based on the entity classes.
+No manual SQL setup is required.
+
+
+## 🚀 Build & Run Instructions
+
+The project uses the **Gradle Wrapper**, so no local Gradle installation is required.
+Build the project:
 
 ```
-
 ./gradlew build
+```
+Run the application:
 
 ```
+./gradlew bootRun
+``
 
-A successful build confirms that the database configuration works correctly.
+These commands are **shell-agnostic** and work in:
+- bash / zsh (Linux, macOS)
+- cmd / PowerShell (Windows)
 
-## 🔁 CRUD Operations
+A successful build confirms that:
+- Spring Boot starts correctly
+- JPA configuration is valid
+- SQLite connection works
+
+
+## 🔁 CRUD Operations & REST Conventions
 
 The API follows standard REST conventions:
 
@@ -116,7 +131,50 @@ The API follows standard REST conventions:
 | PUT         | Update    | Update an existing resource    |
 | DELETE      | Delete    | Remove a resource              |
 
-## ⚠️ Error Handling & API Behavior
+POST endpoints return 201 Created.
+GET endpoints return **200 OK**  
+PATCH endpoints return **200 OK**  
+DELETE endpoints return **204 No Content**
+
+
+## 🔄 PATCH & Relationship Handling
+Movies, genres, and actors are connected using **many-to-many relationships**.
+
+PATCH requests support:
+- updating basic movie fields (title, releaseYear, duration)
+- updating genres and actors via **query parameters**
+
+Example:/api/movies/{id}?genreIds=4,5&actorIds=20,21,22
+
+Request body may contain only the fields that need updating.
+
+The update logic:
+* clears old relationships when new IDs are provided
+* safely re-attaches updated relationships
+* does not allow modifying entity IDs
+
+## 🧪 Testing
+
+Manual testing
+
+The API is designed to be tested using **Postman**.
+
+A Postman collection named **Movie Database API** is included in the repository and contains:
+- CRUD requests for Movie, Genre, and Actor
+- PATCH examples
+- filtering and relationship queries
+
+### Testing documentation
+
+All detailed testing instructions and example requests are documented in info.md.
+
+This includes:
+* full CRUD request examples
+* PATCH request patterns
+* expected HTTP status codes
+* example error responses
+
+## ⚠️ Error Handling
 
 The project uses a global exception handler to ensure consistent and clear API responses.
 
@@ -143,42 +201,6 @@ If a movie with a given ID does not exist:
 
 ```
 
-## 🚀 Getting Started
-
-# Prerequisites
-
-* Java 17 or newer
-
-* Gradle (wrapper included)
-
-# Run build and tests
-
-```
-
-./gradlew clean build
-
-```
-
-# Run the application
-
-```
-
-./gradlew bootRun
-
-```
-
-## 🧪 Testing
-
-The project includes a basic context load test to verify that:
-
-* Spring Boot starts correctly
-
-* JPA configuration is valid
-
-* SQLite connection works
-
-Additional tests can be added later as the project grows.
-
 ## 🎓 Educational Context
 
 This project is developed as part of the kood/Jõhvi coding program, which emphasizes:
@@ -195,7 +217,7 @@ Learn more at: https://kood.tech
 
 * Heilika – Project setup, database configuration, exception handling
 
-* Tanel – Entities, repositories, services, controllers
+* Tanel – Entities, repositories, services, controllers, API logic
 
 ## 📄 License
 
