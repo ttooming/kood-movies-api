@@ -103,12 +103,13 @@ Build the project:
 ```
 ./gradlew build
 ```
+
 Run the application:
 
 ```
 ./gradlew bootRun
 
-``
+```
 
 These commands are **shell-agnostic** and work in:
 - bash / zsh (Linux, macOS)
