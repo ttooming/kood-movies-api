@@ -74,7 +74,6 @@ src/main/resources/application.properties
 Typical configuration includes:
 
 ```
-
 spring.datasource.url=jdbc:sqlite:movie.db
 spring.datasource.driver-class-name=org.sqlite.JDBC
 spring.jpa.database-platform=org.hibernate.community.dialect.SQLiteDialect
@@ -108,6 +107,7 @@ Run the application:
 
 ```
 ./gradlew bootRun
+
 ``
 
 These commands are **shell-agnostic** and work in:
