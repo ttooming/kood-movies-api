@@ -1,101 +1,96 @@
 package kood.mdb.controller;
 
 import kood.mdb.entity.Movie;
+import kood.mdb.entity.Actor;
 import kood.mdb.service.MovieService;
-
 import org.springframework.http.HttpStatus;
-//Spring Boot imports
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Set;
 
-import jakarta.validation.Valid;
-
-@RestController // Handles queries
-@RequestMapping("/api/movies") // endpoint
+@RestController
+@RequestMapping("/api/movies")
 public class MovieController {
 
-    private final MovieService movieService; // Maker of connections
+    private final MovieService movieService;
 
     public MovieController(MovieService movieService) {
         this.movieService = movieService;
     }
 
-    // Creating and
+    // CREATE
+    // POST /api/movies?genreIds=1,2&actorIds=3,4
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED) // Creates right status code for creating
-    public Movie createMovie(@Valid @RequestBody Movie movie, @RequestParam(required = false) Set<Long> genreIds,
-            @RequestParam(required = false) Set<Long> actorIds) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public Movie createMovie(
+            @Valid @RequestBody Movie movie,
+            @RequestParam(required = false) Set<Long> genreIds,
+            @RequestParam(required = false) Set<Long> actorIds
+    ) {
         return movieService.createMovie(movie, genreIds, actorIds);
     }
 
-    // Reading
+    // READ + FILTER
+    // GET /api/movies?year=2006
+    // GET /api/movies?genre=1
+    // GET /api/movies?actor=2
     @GetMapping
-    public List<Movie> fetchMovieList() {
+    public List<Movie> fetchMovies(
+            @RequestParam(required = false) Integer year,
+            @RequestParam(required = false) Long genre,
+            @RequestParam(required = false) Long actor
+    ) {
+        if (year != null) return movieService.getMoviesByReleaseYear(year);
+        if (genre != null) return movieService.getMoviesByGenre(genre);
+        if (actor != null) return movieService.getMoviesByActor(actor);
+
         return movieService.fetchMovieList();
     }
 
-    // Get movie by ID
+    // GET BY ID
+    // GET /api/movies/24
     @GetMapping("/{id}")
     public Movie getMovieById(@PathVariable Long id) {
         return movieService.getMovieById(id);
     }
 
-    // Get movies by year
-    @GetMapping("/movies")
-    public List<Movie> getMoviesByYear(@RequestParam(name = "year", required = false) Integer year) {
-        if (year != null) {
-            return movieService.getMoviesByReleaseYear(year);
-        }
-        return movieService.fetchMovieList();
+    // GET ACTORS FOR MOVIE
+    // GET /api/movies/24/actors
+    @GetMapping("/{id}/actors")
+    public Set<Actor> getActorsForMovie(@PathVariable Long id) {
+        return movieService.getActorsForMovie(id);
     }
 
-    // Updating (PATCH)
+    // PATCH MOVIE (fields, genres, actors via IDs)
+    // PATCH /api/movies/24
     @PatchMapping("/{id}")
-    public Movie updateMovie(@RequestBody Movie movie, @PathVariable Long id,
-            @RequestParam(required = false) Set<Long> genreIds, @RequestParam(required = false) Set<Long> actorIds) {
+    public Movie updateMovie(
+            @PathVariable Long id,
+            @RequestBody Movie movie,
+            @RequestParam(required = false) Set<Long> genreIds,
+            @RequestParam(required = false) Set<Long> actorIds
+    ) {
         return movieService.updateMovie(id, movie, genreIds, actorIds);
     }
 
-    // Updating genres (PATCH, URL)
-    @PatchMapping("/movies/{movieId}/genres/{genreId}")
-    public ResponseEntity<Movie> addGenreToMovie(
+    // ✅ PATCH ADD ACTOR TO MOVIE (SEE OLI SINU BLOKKER)
+    // PATCH /api/movies/24/actors/4
+    @PatchMapping("/{movieId}/actors/{actorId}")
+    public Movie addActorToMovie(
             @PathVariable Long movieId,
-            @PathVariable Long genreId) {
-        Movie updated = movieService.addGenreToMovie(movieId, genreId);
-        return ResponseEntity.ok(updated);
+            @PathVariable Long actorId
+    ) {
+        return movieService.addActorToMovie(movieId, actorId);
     }
 
-    // Updating actors (PATCH, URL)
-    @PatchMapping("/movies/{movieId}/actors/{actorId}")
-    public ResponseEntity<Movie> addActorToMovie(
-            @PathVariable Long movieId,
-            @PathVariable Long actorId) {
-        Movie updated = movieService.addActorToMovie(movieId, actorId);
-        return ResponseEntity.ok(updated);
-    }
-
-
-    @GetMapping("/{id}/actors")
-public Set<kood.mdb.entity.Actor> getActorsForMovie(@PathVariable Long id) {
-    return movieService.getActorsForMovie(id);
-}
-
-
-    // Deletion
+    // DELETE
+    // DELETE /api/movies/24
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT) // Right response code
-    public void deleteMovieById(@PathVariable Long id) {
-        movieService.deleteMovie(id);
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteMovie(@PathVariable Long id) {
+        movieService.deleteMovie(id, false);
     }
 }
