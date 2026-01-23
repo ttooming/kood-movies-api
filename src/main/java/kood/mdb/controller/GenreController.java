@@ -50,7 +50,11 @@ public class GenreController {
     // DELETE
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteGenre(@PathVariable Long id) {
-        genreService.deleteGenre(id);
-    }
+    public void deleteGenre(
+        @PathVariable Long id,
+        @RequestParam(defaultValue = "false") boolean force) {
+       
+    genreService.deleteGenre(id, force);
+
+}
 }

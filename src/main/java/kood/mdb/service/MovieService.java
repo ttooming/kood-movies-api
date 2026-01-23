@@ -12,6 +12,9 @@ import kood.mdb.repository.MovieRepository;
 import kood.mdb.repository.GenreRepository;
 import kood.mdb.repository.ActorRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 
 import jakarta.transaction.Transactional;
 
@@ -65,25 +68,40 @@ public class MovieService {
     }
 
     // READ ALL
-    public List<Movie> fetchMovieList() {
-        return movieRepository.findAll();
+    public Page<MovieResponse> getMoviesByTitle(String title, Pageable pageable) {
+        return movieRepository
+                .findByTitleContainingIgnoreCase(title, pageable)
+                .map(this::toResponse);
     }
+    
+
+    public Page<MovieResponse> getAllMovies(Pageable pageable) {
+        return movieRepository
+                .findAll(pageable)
+                .map(this::toResponse);
+    }
+    
 
     // FILTERS
-    public List<Movie> getMoviesByReleaseYear(Integer releaseYear) {
-        if (releaseYear == null) {
-            throw new BadRequestException("Release year must be submitted");
-        }
-        return movieRepository.findByReleaseYear(releaseYear);
+
+    public Page<MovieResponse> getMoviesByReleaseYear(Integer releaseYear, Pageable pageable) {
+        return movieRepository
+                .findByReleaseYear(releaseYear, pageable)
+                .map(this::toResponse);
     }
 
-    public List<Movie> getMoviesByGenre(Long genreId) {
-        return movieRepository.findByGenres_Id(genreId);
+    public Page<MovieResponse> getMoviesByGenre(Long genreId, Pageable pageable) {
+        return movieRepository
+                .findByGenres_Id(genreId, pageable)
+                .map(this::toResponse);
     }
-
-    public List<Movie> getMoviesByActor(Long actorId) {
-        return movieRepository.findByActors_Id(actorId);
+    
+    public Page<MovieResponse> getMoviesByActor(Long actorId, Pageable pageable) {
+        return movieRepository
+                .findByActors_Id(actorId, pageable)
+                .map(this::toResponse);
     }
+    
 
     // GET BY ID
     public Movie getMovieById(Long id) {

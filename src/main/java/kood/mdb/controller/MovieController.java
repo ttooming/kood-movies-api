@@ -5,14 +5,17 @@ import kood.mdb.entity.Movie;
 import kood.mdb.dto.MovieResponse;
 import kood.mdb.entity.Actor;
 import kood.mdb.service.MovieService;
+import kood.mdb.exception.BadRequestException;
 import org.springframework.http.HttpStatus;
 //import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import jakarta.validation.Valid;
-import java.util.List;
 import java.util.Set;
 
+// import java.util.List;
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {
@@ -38,36 +41,50 @@ public class MovieController {
     // GET /api/movies?year=2006
     // GET /api/movies?genre=1
     // GET /api/movies?actor=2
+
     @GetMapping
-    public List<MovieResponse> fetchMovies(
+    public Page<MovieResponse> fetchMovies(
             @RequestParam(required = false) Integer year,
             @RequestParam(required = false) Long genre,
-            @RequestParam(required = false) Long actor) {
+            @RequestParam(required = false) Long actor,
+            @RequestParam(required = false) String title,
+            Pageable pageable) {
 
+        if (pageable.getPageNumber() < 0) {
+            throw new BadRequestException("Page index must be >= 0");
+        }
+
+        if (pageable.getPageSize() > 50) {
+            throw new BadRequestException("Page size must be <= 50");
+        }
+        
+        if (title != null) {
+            return movieService.getMoviesByTitle(title, pageable);
+        }
         if (year != null) {
-            return movieService.getMoviesByReleaseYear(year)
-                    .stream()
-                    .map(movieService::toResponse)
-                    .toList();
+            return movieService.getMoviesByReleaseYear(year, pageable);
         }
         if (genre != null) {
-            return movieService.getMoviesByGenre(genre)
-                    .stream()
-                    .map(movieService::toResponse)
-                    .toList();
+            return movieService.getMoviesByGenre(genre, pageable);
         }
         if (actor != null) {
-            return movieService.getMoviesByActor(actor)
-                    .stream()
-                    .map(movieService::toResponse)
-                    .toList();
+            return movieService.getMoviesByActor(actor, pageable);
         }
 
-        return movieService.fetchMovieList()
-                .stream()
-                .map(movieService::toResponse)
-                .toList();
+        return movieService.getAllMovies(pageable);
     }
+
+    @GetMapping("/search")
+public Page<MovieResponse> searchMovies(
+        @RequestParam String title,
+        Pageable pageable) {
+
+    if (pageable.getPageSize() > 50) {
+        throw new BadRequestException("Page size must be <= 50");
+    }
+
+    return movieService.getMoviesByTitle(title, pageable);
+}
 
     // GET BY ID
     // GET /api/movies/24

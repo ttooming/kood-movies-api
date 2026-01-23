@@ -39,3 +39,10 @@ out/
 
 # SQLite databases
 .db
+
+# macOS
+.DS_Store
+
+# local databases
+*.db
+*.sqlite

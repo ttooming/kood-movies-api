@@ -7,6 +7,7 @@ import kood.mdb.repository.GenreRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import jakarta.transaction.Transactional;
 
 @Service
 public class GenreService {
@@ -54,8 +55,24 @@ public class GenreService {
     }
 
     // DELETE
-    public void deleteGenre(Long id) {
-        Genre genre = getGenreById(id);
-        genreRepository.delete(genre);
+    
+    @Transactional
+public void deleteGenre(Long genreId, boolean force) {
+
+    Genre genre = genreRepository.findById(genreId)
+            .orElseThrow(() -> new ResourceNotFoundException("Genre", genreId));
+
+    if (!force && !genre.getMovies().isEmpty()) {
+        throw new BadRequestException(
+                "Genre has associated movies. Use force=true to delete."
+        );
     }
+
+    if (force) {
+        genre.getMovies().forEach(movie -> movie.getGenres().remove(genre));
+        genre.getMovies().clear();
+    }
+
+    genreRepository.delete(genre);
+}
 }

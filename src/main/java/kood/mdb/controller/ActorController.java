@@ -2,6 +2,8 @@ package kood.mdb.controller;
 
 import kood.mdb.entity.Actor;
 import kood.mdb.service.ActorService;
+import kood.mdb.exception.BadRequestException;
+
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -49,10 +51,15 @@ public class ActorController {
         return actorService.updateActor(id, actor, movieIds);
     }
 
-    // DELETE
-    @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteActor(@PathVariable Long id) {
-        actorService.deleteActor(id);
-    }
+    //DELETE
+    
+@DeleteMapping("/{id}")
+@ResponseStatus(HttpStatus.NO_CONTENT)
+public void deleteActor(
+        @PathVariable Long id,
+        @RequestParam(defaultValue = "false") boolean force) {
+
+    actorService.deleteActor(id, force);
+}
+
 }
