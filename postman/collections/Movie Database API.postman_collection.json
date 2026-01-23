@@ -6,278 +6,6 @@
   },
   "item": [
     {
-      "name": "Actor",
-      "item": [
-        {
-          "name": "View entity",
-          "id": "6eba768b-fce8-44f4-9a4c-bbc6e35071bf",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/api/actors?name=guido",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "actors"
-              ],
-              "query": [
-                {
-                  "key": "name",
-                  "value": "guido",
-                  "uuid": "91c0bc02-bad0-47fa-98e2-c86927735c11"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Get entity MOVIES",
-          "id": "0d911687-7c2a-4d1a-8834-65b6a7c2467f",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/api/actors/2/movies",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "actors",
-                "2",
-                "movies"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Create entity",
-          "id": "51aa2c62-13c7-40de-aaee-bc19ae717e54",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Acotr 84\",\r\n    \"birthDate\": \"1982-13-29\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/actors",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "actors"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Update entity",
-          "id": "af9f899f-897a-4645-8ca8-cb377c810636",
-          "request": {
-            "method": "PATCH",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Enn KloorenTEST\",\r\n    \"birthDate\": \"1940-12-21\"}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/actors/84",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "actors",
-                "84"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Delete entity",
-          "id": "f4bbb352-2f80-4903-bb5c-daf5634b1927",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/api/actors",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "actors"
-              ]
-            }
-          },
-          "response": []
-        }
-      ],
-      "id": "98a7f4c7-7dbe-46c3-a24f-320632a2cc5a"
-    },
-    {
-      "name": "Genre",
-      "item": [
-        {
-          "name": "View enitity",
-          "id": "893496cf-740e-43c3-bbcc-5745614e22f8",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/api/genres",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "genres"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Get entity MOVIES",
-          "id": "92c62aa6-1a40-4959-88c5-1a0633654451",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/api/genres/1/movies\n",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "genres",
-                "1",
-                "movies\n"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Create entity",
-          "id": "4c9e87a8-73e6-4814-aa93-b52eac7e119c",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"EestieTEST\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/genres",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "genres"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Update entity",
-          "id": "013ebdd5-576f-4c74-bb25-509aee274537",
-          "request": {
-            "method": "PATCH",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Genre name must not be emoty\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/genres/17",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "genres",
-                "17"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Delete entity",
-          "id": "985a599e-3f10-496d-804e-c108d1b312a2",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/api/genres/17",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "genres",
-                "17"
-              ]
-            }
-          },
-          "response": []
-        }
-      ],
-      "id": "84f9d46b-3902-4108-830a-89dfefb35811"
-    },
-    {
       "name": "Movie",
       "item": [
         {
@@ -299,35 +27,7 @@
               ]
             }
           },
-          "response": [
-            {
-              "id": "3982c4e8-7339-4d3d-828f-fb757757673f",
-              "name": "Example",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "http://localhost:8080/api/movies\n",
-                  "protocol": "http",
-                  "host": [
-                    "localhost"
-                  ],
-                  "port": "8080",
-                  "path": [
-                    "api",
-                    "movies\n"
-                  ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [],
-              "cookie": [],
-              "responseTime": "2026-01-23T09:55:49.259Z",
-              "body": null
-            }
-          ]
+          "response": []
         },
         {
           "name": "Get entities by GENRE",
@@ -572,7 +272,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"title\": \"Ruudi\",\r\n  \"releaseYear\": 2006,\r\n  \"duration\": 96\r\n}",
+              "raw": "{\r\n  \"title\": \"DeleteTEST\",\r\n  \"releaseYear\": 2006,\r\n  \"duration\": 96\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -580,7 +280,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/movies?genreIds=1,2&actorIds=3,4",
+              "raw": "http://localhost:8080/api/movies?genreIds=11,12,13,14,15,16&actorIds=83, 84",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -593,11 +293,13 @@
               "query": [
                 {
                   "key": "genreIds",
-                  "value": "1,2"
+                  "value": "11,12,13,14,15,16",
+                  "uuid": "6006ef10-6590-45b5-a9bd-be32ffc164cc"
                 },
                 {
                   "key": "actorIds",
-                  "value": "3,4"
+                  "value": "83, 84",
+                  "uuid": "a7cf8b25-4e2b-4f65-9d9f-9c23e079f9eb"
                 }
               ]
             }
@@ -725,6 +427,278 @@
         }
       ],
       "id": "68b34945-338a-432e-9799-982b5d2f4e5d"
+    },
+    {
+      "name": "Genre",
+      "item": [
+        {
+          "name": "View entity",
+          "id": "893496cf-740e-43c3-bbcc-5745614e22f8",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/genres",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "genres"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get entity MOVIES",
+          "id": "92c62aa6-1a40-4959-88c5-1a0633654451",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text",
+                "uuid": "a7978d82-47d3-4018-b125-ef0f09995475"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/genres/7/movies\n",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "genres",
+                "7",
+                "movies\n"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create entity",
+          "id": "4c9e87a8-73e6-4814-aa93-b52eac7e119c",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"EestieTEST\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/genres",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "genres"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update entity",
+          "id": "013ebdd5-576f-4c74-bb25-509aee274537",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Genre name must not be emoty\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/genres/17",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "genres",
+                "17"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete entity",
+          "id": "985a599e-3f10-496d-804e-c108d1b312a2",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/genres/17",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "genres",
+                "17"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "84f9d46b-3902-4108-830a-89dfefb35811"
+    },
+    {
+      "name": "Actor",
+      "item": [
+        {
+          "name": "View entity",
+          "id": "6eba768b-fce8-44f4-9a4c-bbc6e35071bf",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/actors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get entity MOVIES",
+          "id": "0d911687-7c2a-4d1a-8834-65b6a7c2467f",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/actors/1/movies",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors",
+                "1",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create entity",
+          "id": "51aa2c62-13c7-40de-aaee-bc19ae717e54",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Actor TEST\",\r\n    \"birthDate\": \"1982-12-29\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/actors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update entity",
+          "id": "af9f899f-897a-4645-8ca8-cb377c810636",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Enn KloorenTEST\",\r\n    \"birthDate\": \"1940-12-21\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/actors/84",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors",
+                "84"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete entity",
+          "id": "f4bbb352-2f80-4903-bb5c-daf5634b1927",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/actors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "98a7f4c7-7dbe-46c3-a24f-320632a2cc5a"
     }
   ]
 }

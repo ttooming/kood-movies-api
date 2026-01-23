@@ -1,7 +1,9 @@
 package kood.mdb.controller;
 
+import kood.mdb.dto.MovieResponse;
 import kood.mdb.entity.Genre;
 import kood.mdb.service.GenreService;
+import kood.mdb.service.MovieService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -15,9 +17,11 @@ import java.util.List;
 public class GenreController {
 
     private final GenreService genreService;
+    private final MovieService movieService;
 
-    public GenreController(GenreService genreService) {
+    public GenreController(GenreService genreService, MovieService movieService) {
         this.genreService = genreService;
+        this.movieService = movieService;
     }
 
     // CREATE
@@ -37,6 +41,15 @@ public class GenreController {
     @GetMapping("/{id}")
     public Genre getGenreById(@PathVariable Long id) {
         return genreService.getGenreById(id);
+    }
+
+    // GET MOVIES BY GENRE
+    @GetMapping("/{id}/movies")
+    public List<MovieResponse> getMoviesForGenre(@PathVariable Long id) {
+        return genreService.getMoviesForGenre(id)
+                .stream()
+                .map(movieService::toResponse)
+                .toList();
     }
 
     // UPDATE (PATCH)

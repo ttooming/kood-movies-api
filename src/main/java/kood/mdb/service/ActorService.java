@@ -47,9 +47,11 @@ public class ActorService {
     }
 
     // All movies for specific actor
-    public Set<Movie> getMoviesForActor(Long actorId) {
-        Actor actor = getActorById(actorId); // gets particular actor first
-        return actor.getMovies(); // returns movies with
+    public List<Movie> getMoviesForActor(Long actorId) {
+        Actor actor = actorRepository.findById(actorId)
+                .orElseThrow(() -> new ResourceNotFoundException("Actor", actorId));
+
+        return List.copyOf(actor.getMovies());
     }
 
     // UPDATE (PATCH)

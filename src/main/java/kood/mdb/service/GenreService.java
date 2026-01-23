@@ -1,9 +1,12 @@
 package kood.mdb.service;
 
 import kood.mdb.entity.Genre;
+import kood.mdb.entity.Movie;
 import kood.mdb.exception.BadRequestException;
 import kood.mdb.exception.ResourceNotFoundException;
 import kood.mdb.repository.GenreRepository;
+import kood.mdb.repository.MovieRepository;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,9 +15,11 @@ import java.util.List;
 public class GenreService {
 
     private final GenreRepository genreRepository;
+    private final MovieRepository movieRepository;
 
-    public GenreService(GenreRepository genreRepository) {
+    public GenreService(GenreRepository genreRepository, MovieRepository movieRepository) {
         this.genreRepository = genreRepository;
+        this.movieRepository = movieRepository;
     }
 
     // CREATE
@@ -38,6 +43,14 @@ public class GenreService {
 
         return genreRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Genre", id));
+    }
+
+    // ALL MOVIES FOR GENRE
+    public List<Movie> getMoviesForGenre(Long genreId) {
+        Genre genre = genreRepository.findById(genreId)
+                .orElseThrow(() -> new ResourceNotFoundException("Genre", genreId));
+
+        return List.copyOf(genre.getMovies());
     }
 
     // UPDATE (PATCH)
