@@ -2,6 +2,9 @@ package kood.mdb.service;
 
 import kood.mdb.entity.Movie;
 import kood.mdb.entity.Genre;
+import kood.mdb.dto.MovieResponse;
+import kood.mdb.dto.GenreDto;
+import kood.mdb.dto.ActorDto;
 import kood.mdb.entity.Actor;
 import kood.mdb.exception.BadRequestException;
 import kood.mdb.exception.ResourceNotFoundException;
@@ -12,9 +15,10 @@ import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
 
-import java.util.HashSet;
+//import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class MovieService {
@@ -23,20 +27,30 @@ public class MovieService {
     private final GenreRepository genreRepository;
     private final ActorRepository actorRepository;
     private final GenreService genreService;
-    private final ActorService actorService;
 
     public MovieService(
             MovieRepository movieRepository,
             GenreRepository genreRepository,
             ActorRepository actorRepository,
-            GenreService genreService,
-            ActorService actorService
-    ) {
+            GenreService genreService) {
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
         this.actorRepository = actorRepository;
         this.genreService = genreService;
-        this.actorService = actorService;
+    }
+
+    // Hibernate loading
+    public MovieResponse toResponse(Movie movie) {
+        return new MovieResponse(
+                movie.getId(),
+                movie.getTitle(),
+                movie.getReleaseYear(),
+                movie.getDuration(),
+                movie.getGenres().stream().map(g -> new GenreDto(g.getId(), g.getName()))
+                        .collect(Collectors.toSet()),
+                movie.getActors().stream()
+                        .map(a -> new ActorDto(a.getId(), a.getName()))
+                        .collect(Collectors.toSet()));
     }
 
     // CREATE
@@ -148,9 +162,9 @@ public class MovieService {
     }
 
     // DELETE
-    public void deleteMovie(Long id, boolean force) {
+    public void deleteMovie(Long id) {
         Movie movie = getMovieById(id);
         movieRepository.delete(movie);
     }
-    
+
 }

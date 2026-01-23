@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/actors")
@@ -43,8 +44,9 @@ public class ActorController {
     @PatchMapping("/{id}")
     public Actor updateActor(
             @PathVariable Long id,
-            @RequestBody Actor actor) {
-        return actorService.updateActor(id, actor);
+            @RequestBody Actor actor,
+            @RequestParam(required = false) Set<Long> movieIds) {
+        return actorService.updateActor(id, actor, movieIds);
     }
 
     // DELETE

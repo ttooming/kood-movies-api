@@ -1,10 +1,12 @@
+
 package kood.mdb.controller;
 
 import kood.mdb.entity.Movie;
+import kood.mdb.dto.MovieResponse;
 import kood.mdb.entity.Actor;
 import kood.mdb.service.MovieService;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+//import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
@@ -28,8 +30,7 @@ public class MovieController {
     public Movie createMovie(
             @Valid @RequestBody Movie movie,
             @RequestParam(required = false) Set<Long> genreIds,
-            @RequestParam(required = false) Set<Long> actorIds
-    ) {
+            @RequestParam(required = false) Set<Long> actorIds) {
         return movieService.createMovie(movie, genreIds, actorIds);
     }
 
@@ -38,16 +39,34 @@ public class MovieController {
     // GET /api/movies?genre=1
     // GET /api/movies?actor=2
     @GetMapping
-    public List<Movie> fetchMovies(
+    public List<MovieResponse> fetchMovies(
             @RequestParam(required = false) Integer year,
             @RequestParam(required = false) Long genre,
-            @RequestParam(required = false) Long actor
-    ) {
-        if (year != null) return movieService.getMoviesByReleaseYear(year);
-        if (genre != null) return movieService.getMoviesByGenre(genre);
-        if (actor != null) return movieService.getMoviesByActor(actor);
+            @RequestParam(required = false) Long actor) {
 
-        return movieService.fetchMovieList();
+        if (year != null) {
+            return movieService.getMoviesByReleaseYear(year)
+                    .stream()
+                    .map(movieService::toResponse)
+                    .toList();
+        }
+        if (genre != null) {
+            return movieService.getMoviesByGenre(genre)
+                    .stream()
+                    .map(movieService::toResponse)
+                    .toList();
+        }
+        if (actor != null) {
+            return movieService.getMoviesByActor(actor)
+                    .stream()
+                    .map(movieService::toResponse)
+                    .toList();
+        }
+
+        return movieService.fetchMovieList()
+                .stream()
+                .map(movieService::toResponse)
+                .toList();
     }
 
     // GET BY ID
@@ -59,9 +78,9 @@ public class MovieController {
 
     // GET ACTORS FOR MOVIE
     // GET /api/movies/24/actors
-    @GetMapping("/{id}/actors")
-    public Set<Actor> getActorsForMovie(@PathVariable Long id) {
-        return movieService.getActorsForMovie(id);
+    @GetMapping("/{movieId}/actors")
+    public Set<Actor> getActorsForMovie(@PathVariable Long movieId) {
+        return movieService.getActorsForMovie(movieId);
     }
 
     // PATCH MOVIE (fields, genres, actors via IDs)
@@ -71,8 +90,7 @@ public class MovieController {
             @PathVariable Long id,
             @RequestBody Movie movie,
             @RequestParam(required = false) Set<Long> genreIds,
-            @RequestParam(required = false) Set<Long> actorIds
-    ) {
+            @RequestParam(required = false) Set<Long> actorIds) {
         return movieService.updateMovie(id, movie, genreIds, actorIds);
     }
 
@@ -81,8 +99,7 @@ public class MovieController {
     @PatchMapping("/{movieId}/actors/{actorId}")
     public Movie addActorToMovie(
             @PathVariable Long movieId,
-            @PathVariable Long actorId
-    ) {
+            @PathVariable Long actorId) {
         return movieService.addActorToMovie(movieId, actorId);
     }
 
@@ -91,6 +108,6 @@ public class MovieController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteMovie(@PathVariable Long id) {
-        movieService.deleteMovie(id, false);
+        movieService.deleteMovie(id);
     }
 }

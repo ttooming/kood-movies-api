@@ -15,6 +15,66 @@
             "method": "GET",
             "header": [],
             "url": {
+              "raw": "http://localhost:8080/api/actors?name=guido",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "guido",
+                  "uuid": "91c0bc02-bad0-47fa-98e2-c86927735c11"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get entity MOVIES",
+          "id": "0d911687-7c2a-4d1a-8834-65b6a7c2467f",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/actors/2/movies",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors",
+                "2",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create entity",
+          "id": "51aa2c62-13c7-40de-aaee-bc19ae717e54",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Acotr 84\",\r\n    \"birthDate\": \"1982-13-29\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
               "raw": "http://localhost:8080/api/actors",
               "protocol": "http",
               "host": [
@@ -30,37 +90,6 @@
           "response": []
         },
         {
-          "name": "Create entity",
-          "id": "51aa2c62-13c7-40de-aaee-bc19ae717e54",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Enn Klooren\",\r\n    \"birthDate\": \"1940-06-21\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://localhost:8080/api/actors/82",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "actors",
-                "82"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "Update entity",
           "id": "af9f899f-897a-4645-8ca8-cb377c810636",
           "request": {
@@ -68,7 +97,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"id\": 70,\r\n   \"name\": \"Enn KloorenTEST\"\r\n}\r\n        ",
+              "raw": "{\r\n    \"name\": \"Enn KloorenTEST\",\r\n    \"birthDate\": \"1940-12-21\"}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -76,7 +105,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/actors/82",
+              "raw": "http://localhost:8080/api/actors/84",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -85,7 +114,7 @@
               "path": [
                 "api",
                 "actors",
-                "82"
+                "84"
               ]
             }
           },
@@ -98,7 +127,7 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/actors/32",
+              "raw": "http://localhost:8080/api/actors",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -106,8 +135,7 @@
               "port": "8080",
               "path": [
                 "api",
-                "actors",
-                "32"
+                "actors"
               ]
             }
           },
@@ -141,6 +169,29 @@
           "response": []
         },
         {
+          "name": "Get entity MOVIES",
+          "id": "92c62aa6-1a40-4959-88c5-1a0633654451",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/genres/1/movies\n",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "genres",
+                "1",
+                "movies\n"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Create entity",
           "id": "4c9e87a8-73e6-4814-aa93-b52eac7e119c",
           "request": {
@@ -148,7 +199,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"AnimationTEST\"\r\n}",
+              "raw": "{\r\n    \"name\": \"EestieTEST\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -178,7 +229,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"AnimationTEST\"\r\n}",
+              "raw": "{\r\n    \"name\": \"Genre name must not be emoty\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -186,7 +237,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/genres/16",
+              "raw": "http://localhost:8080/api/genres/17",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -195,7 +246,7 @@
               "path": [
                 "api",
                 "genres",
-                "16"
+                "17"
               ]
             }
           },
@@ -230,22 +281,62 @@
       "name": "Movie",
       "item": [
         {
-          "name": "View entity",
-          "id": "43de4b45-8ea6-464f-9e48-8e5ebd2548a6",
+          "name": "Get ALL entities",
+          "id": "5767c5bc-5437-4863-86d3-7d57a10e7f7b",
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
-              "raw": "http://localhost:8080/api/movies",
+              "raw": "http://localhost:8080/api/movies\n",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies\n"
+              ]
+            }
+          },
+          "response": [
+            {
+              "id": "3982c4e8-7339-4d3d-828f-fb757757673f",
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/movies\n",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "movies\n"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "responseTime": "2026-01-23T09:55:49.259Z",
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "Get entities by GENRE",
+          "id": "90e66373-34aa-4886-b79f-880a6487cc95",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies?genre=9\n",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -254,6 +345,62 @@
               "path": [
                 "api",
                 "movies"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "9\n",
+                  "uuid": "cfd539c4-6498-480b-b69b-1c9b6d0d0359"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get entities by YEAR",
+          "id": "9644aae6-415e-4ade-b27e-7fe0f043a643",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies?year=2010",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "year",
+                  "value": "2010",
+                  "uuid": "d3e6bd47-f1b3-4da4-a705-816bf977dfbd"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get entities",
+          "id": "0f7c84b0-7737-4222-bc26-7b197fd6dad5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies\n",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies\n"
               ]
             }
           },
@@ -425,7 +572,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"title\": \"Kormoranid\",\r\n    \"releaseYear\": 2011,\r\n    \"duration\": 115\r\n}",
+              "raw": "{\r\n  \"title\": \"Ruudi\",\r\n  \"releaseYear\": 2006,\r\n  \"duration\": 96\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -433,7 +580,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/movies",
+              "raw": "http://localhost:8080/api/movies?genreIds=1,2&actorIds=3,4",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -442,6 +589,16 @@
               "path": [
                 "api",
                 "movies"
+              ],
+              "query": [
+                {
+                  "key": "genreIds",
+                  "value": "1,2"
+                },
+                {
+                  "key": "actorIds",
+                  "value": "3,4"
+                }
               ]
             }
           },
@@ -500,7 +657,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"actors\": [\r\n        {\r\n            \"id\": 10,\r\n            \"name\": \"Jan Uuspõld\"\r\n        },\r\n        {\r\n            \"id\": 11,\r\n            \"name\": \"Mait Malmsten\"\r\n        }\r\n    ]\r\n}",
+              "raw": "{\r\n    \"id\": 28,\r\n    \"title\": \"Jan Uuspõld läheb Tartu\",\r\n    \"releaseYear\": 2007,\r\n    \"duration\": 118 \r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -508,7 +665,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/movies/3\n",
+              "raw": "http://localhost:8080/api/movies/28?genreIds=1,2&actorIds=3,4,5,6",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -517,7 +674,19 @@
               "path": [
                 "api",
                 "movies",
-                "3\n"
+                "28"
+              ],
+              "query": [
+                {
+                  "key": "genreIds",
+                  "value": "1,2",
+                  "uuid": "8703bc97-8171-4bf1-8945-459c07415077"
+                },
+                {
+                  "key": "actorIds",
+                  "value": "3,4,5,6",
+                  "uuid": "a1048716-3543-47b3-ac71-74f44915a817"
+                }
               ]
             }
           },
@@ -539,7 +708,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/movies/4",
+              "raw": "http://localhost:8080/api/movies/28",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -548,7 +717,7 @@
               "path": [
                 "api",
                 "movies",
-                "4"
+                "28"
               ]
             }
           },

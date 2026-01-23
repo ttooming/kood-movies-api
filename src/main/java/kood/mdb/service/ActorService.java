@@ -4,9 +4,11 @@ import kood.mdb.entity.Actor;
 import kood.mdb.entity.Movie;
 import kood.mdb.exception.BadRequestException;
 import kood.mdb.exception.ResourceNotFoundException;
+import kood.mdb.repository.MovieRepository;
 import kood.mdb.repository.ActorRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -14,9 +16,11 @@ import java.util.Set;
 public class ActorService {
 
     private final ActorRepository actorRepository;
+    private final MovieRepository movieRepository;
 
-    public ActorService(ActorRepository actorRepository) {
+    public ActorService(ActorRepository actorRepository, MovieRepository movieRepository) {
         this.actorRepository = actorRepository;
+        this.movieRepository = movieRepository;
     }
 
     // CREATE
@@ -49,7 +53,7 @@ public class ActorService {
     }
 
     // UPDATE (PATCH)
-    public Actor updateActor(Long id, Actor updatedActor) {
+    public Actor updateActor(Long id, Actor updatedActor, Set<Long> movieIds) {
         Actor existingActor = getActorById(id);
 
         if (updatedActor.getName() != null && !updatedActor.getName().isBlank()) {
@@ -58,6 +62,12 @@ public class ActorService {
 
         if (updatedActor.getBirthDate() != null) {
             existingActor.setBirthDate(updatedActor.getBirthDate());
+        }
+        // For PATCH in Actor: "movieIds": [1, 2, 3]
+        if (movieIds != null) {
+            Set<Movie> movies = new HashSet<>(movieRepository.findAllById(movieIds));
+            existingActor.getMovies().clear();
+            existingActor.getMovies().addAll(movies);
         }
 
         return actorRepository.save(existingActor);
