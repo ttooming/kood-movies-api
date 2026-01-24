@@ -92,7 +92,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/movies\n",
+              "raw": "http://localhost:8080/api/movies?genre=9",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -100,7 +100,14 @@
               "port": "8080",
               "path": [
                 "api",
-                "movies\n"
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "9",
+                  "uuid": "5843c45e-f5b5-4e5e-90df-19f9261476cf"
+                }
               ]
             }
           },
@@ -341,7 +348,8 @@
                   "    pm.expect(json.genres.length).to.be.above(0);\r",
                   "});\r",
                   "\r",
-                  "pm.test(\"Actors updated\", () => {\r",
+                  "pm.test(\"Actors updated\", function () {\r",
+                  "    const json = pm.response.json();\r",
                   "    pm.expect(json.actors).to.be.an(\"array\");\r",
                   "    pm.expect(json.actors.length).to.be.above(0);\r",
                   "});\r",
@@ -359,7 +367,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"id\": 28,\r\n    \"title\": \"Jan Uuspõld läheb Tartu\",\r\n    \"releaseYear\": 2007,\r\n    \"duration\": 118 \r\n}",
+              "raw": "{\r\n    \r\n  \"actorsIds\": [1, 2, 3]\r\n\r\n\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -367,7 +375,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/movies/28?genreIds=1,2&actorIds=3,4,5,6",
+              "raw": "http://localhost:8080/api/movies/24",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -376,19 +384,7 @@
               "path": [
                 "api",
                 "movies",
-                "28"
-              ],
-              "query": [
-                {
-                  "key": "genreIds",
-                  "value": "1,2",
-                  "uuid": "8703bc97-8171-4bf1-8945-459c07415077"
-                },
-                {
-                  "key": "actorIds",
-                  "value": "3,4,5,6",
-                  "uuid": "a1048716-3543-47b3-ac71-74f44915a817"
-                }
+                "24"
               ]
             }
           },
@@ -410,7 +406,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/movies/28",
+              "raw": "http://localhost:8080/api/movies/23",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -419,7 +415,7 @@
               "path": [
                 "api",
                 "movies",
-                "28"
+                "23"
               ]
             }
           },
@@ -466,7 +462,7 @@
               }
             ],
             "url": {
-              "raw": "http://localhost:8080/api/genres/7/movies\n",
+              "raw": "http://localhost:8080/api/genres/1/movies\n",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -475,7 +471,7 @@
               "path": [
                 "api",
                 "genres",
-                "7",
+                "1",
                 "movies\n"
               ]
             }
@@ -550,7 +546,7 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/genres/17",
+              "raw": "http://localhost:8080/api/genres/9?force=true",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -559,7 +555,14 @@
               "path": [
                 "api",
                 "genres",
-                "17"
+                "9"
+              ],
+              "query": [
+                {
+                  "key": "force",
+                  "value": "true",
+                  "uuid": "335374a2-23c7-4db5-b183-6c14088cfaee"
+                }
               ]
             }
           },
@@ -578,7 +581,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/actors",
+              "raw": "http://localhost:8080/api/actors/83\n",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -586,7 +589,8 @@
               "port": "8080",
               "path": [
                 "api",
-                "actors"
+                "actors",
+                "83\n"
               ]
             }
           },
@@ -623,7 +627,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Actor TEST\",\r\n    \"birthDate\": \"1982-12-29\"\r\n}",
+              "raw": "{\r\n    \"name\": \"Karim Benzema\",\r\n    \"birthDate\": \"1982-13-29\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -683,7 +687,7 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/actors",
+              "raw": "http://localhost:8080/api/actors/82",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -691,7 +695,8 @@
               "port": "8080",
               "path": [
                 "api",
-                "actors"
+                "actors",
+                "82"
               ]
             }
           },

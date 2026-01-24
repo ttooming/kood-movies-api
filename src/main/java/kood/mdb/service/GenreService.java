@@ -5,9 +5,9 @@ import kood.mdb.entity.Movie;
 import kood.mdb.exception.BadRequestException;
 import kood.mdb.exception.ResourceNotFoundException;
 import kood.mdb.repository.GenreRepository;
-import kood.mdb.repository.MovieRepository;
-
 import org.springframework.stereotype.Service;
+
+import jakarta.transaction.Transactional;
 
 import java.util.List;
 
@@ -15,11 +15,9 @@ import java.util.List;
 public class GenreService {
 
     private final GenreRepository genreRepository;
-    private final MovieRepository movieRepository;
 
-    public GenreService(GenreRepository genreRepository, MovieRepository movieRepository) {
+    public GenreService(GenreRepository genreRepository) {
         this.genreRepository = genreRepository;
-        this.movieRepository = movieRepository;
     }
 
     // CREATE
@@ -67,8 +65,22 @@ public class GenreService {
     }
 
     // DELETE
-    public void deleteGenre(Long id) {
-        Genre genre = getGenreById(id);
+    @Transactional
+    public void deleteGenre(Long genreId, boolean force) {
+
+        Genre genre = genreRepository.findById(genreId)
+                .orElseThrow(() -> new ResourceNotFoundException("Genre", genreId));
+
+        if (!force && !genre.getMovies().isEmpty()) {
+            throw new BadRequestException(
+                    "Genre has associated movies. Use force=true to delete.");
+        }
+
+        if (force) {
+            genre.getMovies().forEach(movie -> movie.getGenres().remove(genre));
+            genre.getMovies().clear();
+        }
+
         genreRepository.delete(genre);
     }
 }

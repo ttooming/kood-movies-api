@@ -1,6 +1,6 @@
 package kood.mdb.controller;
 
-import kood.mdb.dto.MovieResponse;
+import kood.mdb.dto.MovieListItemDto;
 import kood.mdb.entity.Genre;
 import kood.mdb.service.GenreService;
 import kood.mdb.service.MovieService;
@@ -45,10 +45,10 @@ public class GenreController {
 
     // GET MOVIES BY GENRE
     @GetMapping("/{id}/movies")
-    public List<MovieResponse> getMoviesForGenre(@PathVariable Long id) {
+    public List<MovieListItemDto> getMoviesForGenre(@PathVariable Long id) {
         return genreService.getMoviesForGenre(id)
                 .stream()
-                .map(movieService::toResponse)
+                .map(movieService::toListItem)
                 .toList();
     }
 
@@ -63,7 +63,11 @@ public class GenreController {
     // DELETE
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteGenre(@PathVariable Long id) {
-        genreService.deleteGenre(id);
+    public void deleteGenre(
+            @PathVariable Long id,
+            @RequestParam(defaultValue = "false") boolean force) {
+
+        genreService.deleteGenre(id, force);
+
     }
 }

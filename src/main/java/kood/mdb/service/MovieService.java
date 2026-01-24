@@ -4,6 +4,7 @@ import kood.mdb.entity.Movie;
 import kood.mdb.entity.Genre;
 import kood.mdb.dto.MovieResponse;
 import kood.mdb.dto.GenreDto;
+import kood.mdb.dto.MovieListItemDto;
 import kood.mdb.dto.ActorDto;
 import kood.mdb.entity.Actor;
 import kood.mdb.exception.BadRequestException;
@@ -12,11 +13,12 @@ import kood.mdb.repository.MovieRepository;
 import kood.mdb.repository.GenreRepository;
 import kood.mdb.repository.ActorRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import jakarta.transaction.Transactional;
 
 //import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -53,6 +55,15 @@ public class MovieService {
                         .collect(Collectors.toSet()));
     }
 
+    // Used for list endpoints to avoid circular JSON serialization
+    public MovieListItemDto toListItem(Movie movie) {
+        return new MovieListItemDto(
+                movie.getId(),
+                movie.getTitle(),
+                movie.getReleaseYear(),
+                movie.getDuration());
+    }
+
     // CREATE
     public Movie createMovie(Movie movie, Set<Long> genreIds, Set<Long> actorIds) {
         if (genreIds != null && !genreIds.isEmpty()) {
@@ -65,24 +76,36 @@ public class MovieService {
     }
 
     // READ ALL
-    public List<Movie> fetchMovieList() {
-        return movieRepository.findAll();
+    public Page<MovieResponse> getMoviesByTitle(String title, Pageable pageable) {
+        return movieRepository
+                .findByTitleContainingIgnoreCase(title, pageable)
+                .map(this::toResponse);
+    }
+
+    public Page<MovieResponse> getAllMovies(Pageable pageable) {
+        return movieRepository
+                .findAll(pageable)
+                .map(this::toResponse);
     }
 
     // FILTERS
-    public List<Movie> getMoviesByReleaseYear(Integer releaseYear) {
-        if (releaseYear == null) {
-            throw new BadRequestException("Release year must be submitted");
-        }
-        return movieRepository.findByReleaseYear(releaseYear);
+
+    public Page<MovieResponse> getMoviesByReleaseYear(Integer releaseYear, Pageable pageable) {
+        return movieRepository
+                .findByReleaseYear(releaseYear, pageable)
+                .map(this::toResponse);
     }
 
-    public List<Movie> getMoviesByGenre(Long genreId) {
-        return movieRepository.findByGenres_Id(genreId);
+    public Page<MovieResponse> getMoviesByGenre(Long genreId, Pageable pageable) {
+        return movieRepository
+                .findByGenres_Id(genreId, pageable)
+                .map(this::toResponse);
     }
 
-    public List<Movie> getMoviesByActor(Long actorId) {
-        return movieRepository.findByActors_Id(actorId);
+    public Page<MovieResponse> getMoviesByActor(Long actorId, Pageable pageable) {
+        return movieRepository
+                .findByActors_Id(actorId, pageable)
+                .map(this::toResponse);
     }
 
     // GET BY ID

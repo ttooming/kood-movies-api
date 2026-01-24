@@ -7,6 +7,7 @@ import kood.mdb.exception.ResourceNotFoundException;
 import kood.mdb.repository.MovieRepository;
 import kood.mdb.repository.ActorRepository;
 import org.springframework.stereotype.Service;
+import jakarta.transaction.Transactional;
 
 import java.util.HashSet;
 import java.util.List;
@@ -31,8 +32,11 @@ public class ActorService {
         return actorRepository.save(actor);
     }
 
-    // READ ALL
-    public List<Actor> fetchActorList() {
+    // READ ALL AND SEARCH
+    public List<Actor> fetchActorList(String name) {
+        if (name != null && !name.isBlank()) {
+            return actorRepository.findByNameContainingIgnoreCase(name);
+        }
         return actorRepository.findAll();
     }
 
@@ -76,8 +80,26 @@ public class ActorService {
     }
 
     // DELETE
-    public void deleteActor(Long id) {
-        Actor actor = getActorById(id);
+    @Transactional
+    public void deleteActor(Long actorId, boolean force) {
+
+        Actor actor = actorRepository.findById(actorId)
+                .orElseThrow(() -> new ResourceNotFoundException("Actor", actorId));
+
+        // ❌ ilma force'ita ei luba
+        if (!force && !actor.getMovies().isEmpty()) {
+            throw new BadRequestException(
+                    "Actor has associated movies. Use force=true to delete.");
+        }
+
+        // ✅ force delete: eemalda seosed
+        if (force) {
+            actor.getMovies().forEach(movie -> movie.getActors().remove(actor));
+            actor.getMovies().clear();
+        }
+
+        // kustuta actor
         actorRepository.delete(actor);
     }
+
 }

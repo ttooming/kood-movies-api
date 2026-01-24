@@ -3,7 +3,6 @@ package kood.mdb.controller;
 import kood.mdb.dto.MovieResponse;
 import kood.mdb.entity.Actor;
 import kood.mdb.service.ActorService;
-import kood.mdb.service.GenreService;
 import kood.mdb.service.MovieService;
 
 import org.springframework.http.HttpStatus;
@@ -33,10 +32,11 @@ public class ActorController {
         return actorService.createActor(actor);
     }
 
-    // READ ALL
+    // READ ALL AND SEARCH
     @GetMapping
-    public List<Actor> getAllActors() {
-        return actorService.fetchActorList();
+    public List<Actor> getAllActors(
+            @RequestParam(required = false) String name) {
+        return actorService.fetchActorList(name);
     }
 
     // READ BY ID
@@ -64,9 +64,14 @@ public class ActorController {
     }
 
     // DELETE
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteActor(@PathVariable Long id) {
-        actorService.deleteActor(id);
+    public void deleteActor(
+            @PathVariable Long id,
+            @RequestParam(defaultValue = "false") boolean force) {
+
+        actorService.deleteActor(id, force);
     }
+
 }

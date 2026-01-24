@@ -47,7 +47,7 @@ src/main/java/kood/mdb/
 │   ├─ GlobalExceptionHandler.java
 │   └─ ResourceNotFoundException.java
 │
-├─ dto/                         # Data Transfer Objects (optional / later)
+├─ dto/                         # Data Transfer Objects 
 │
 src/main/resources/
 ├─ application.properties       # Database & JPA configuration
@@ -132,7 +132,7 @@ The API follows standard REST conventions:
 | PUT         | Update    | Update an existing resource    |
 | DELETE      | Delete    | Remove a resource              |
 
-POST endpoints return 201 Created.
+POST endpoints return  **201 Created**
 GET endpoints return **200 OK**  
 PATCH endpoints return **200 OK**  
 DELETE endpoints return **204 No Content**

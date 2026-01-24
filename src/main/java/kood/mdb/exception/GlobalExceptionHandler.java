@@ -17,8 +17,19 @@ import java.util.Map;
  * Global exception handler for the application.
  * Converts exceptions into proper HTTP responses.
  */
+
+
+
 @ControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(IllegalArgumentException.class)
+public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException ex) {
+    return buildResponse(
+            HttpStatus.BAD_REQUEST,
+            ex.getMessage()
+    );
+}
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleResourceNotFound(ResourceNotFoundException ex) {
