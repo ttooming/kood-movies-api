@@ -167,14 +167,20 @@ public class MovieService {
 
     // ✅ ADD ACTOR TO MOVIE (PATCH)
     @Transactional
-    public void updateMovieActors(Long movieId, List<Long> actorIds) {
+    public Movie updateMovieActors(Long movieId, List<Long> actorIds) {
 
         Movie movie = getMovieById(movieId);
 
         List<Actor> actors = actorRepository.findAllById(actorIds);
 
+        if (actors.size() != actorIds.size()) {
+            throw new ResourceNotFoundException("One or more actors not found");
+        }
+
         movie.getActors().clear();
         movie.getActors().addAll(actors);
+
+        return movie;
     }
 
     // DELETE

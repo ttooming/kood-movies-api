@@ -114,11 +114,10 @@ public class MovieController {
 
     // ✅ PATCH ADD ACTOR TO MOVIE
     @PatchMapping("/{movieId}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void updateMovieActors(
+    public Movie addActorToMovie(
             @PathVariable Long movieId,
             @RequestBody List<Long> actorIds) {
-        movieService.updateMovieActors(movieId, actorIds);
+        return movieService.updateMovieActors(movieId, actorIds);
     }
 
     // DELETE
