@@ -18,7 +18,7 @@ import org.springframework.data.domain.Pageable;
 
 import jakarta.transaction.Transactional;
 
-//import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -167,21 +167,14 @@ public class MovieService {
 
     // ✅ ADD ACTOR TO MOVIE (PATCH)
     @Transactional
-    public Movie addActorToMovie(Long movieId, Long actorId) {
+    public void updateMovieActors(Long movieId, List<Long> actorIds) {
 
         Movie movie = getMovieById(movieId);
 
-        Actor actor = actorRepository.findById(actorId)
-                .orElseThrow(() -> new ResourceNotFoundException("Actor", actorId));
+        List<Actor> actors = actorRepository.findAllById(actorIds);
 
-        if (movie.getActors().contains(actor)) {
-            throw new BadRequestException("Actor already added to this movie");
-        }
-
-        movie.getActors().add(actor);
-        actor.getMovies().add(movie);
-
-        return movieRepository.save(movie);
+        movie.getActors().clear();
+        movie.getActors().addAll(actors);
     }
 
     // DELETE

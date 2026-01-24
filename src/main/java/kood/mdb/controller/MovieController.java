@@ -12,6 +12,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import jakarta.validation.Valid;
+
+import java.util.List;
 import java.util.Set;
 
 // import java.util.List;
@@ -111,12 +113,12 @@ public class MovieController {
     }
 
     // ✅ PATCH ADD ACTOR TO MOVIE
-    // PATCH /api/movies/24/actors/4
-    @PatchMapping("/{movieId}/actors/{actorId}")
-    public Movie addActorToMovie(
+    @PatchMapping("/{movieId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void updateMovieActors(
             @PathVariable Long movieId,
-            @PathVariable Long actorId) {
-        return movieService.addActorToMovie(movieId, actorId);
+            @RequestBody List<Long> actorIds) {
+        movieService.updateMovieActors(movieId, actorIds);
     }
 
     // DELETE

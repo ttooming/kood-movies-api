@@ -44,4 +44,5 @@ out/
 .DS_Store
 
 # local databases
+*.db
 *.sqlite

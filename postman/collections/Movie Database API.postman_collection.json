@@ -92,7 +92,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/movies?genre=9",
+              "raw": "http://localhost:8080/api/movies/23",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -100,14 +100,8 @@
               "port": "8080",
               "path": [
                 "api",
-                "movies"
-              ],
-              "query": [
-                {
-                  "key": "genre",
-                  "value": "9",
-                  "uuid": "5843c45e-f5b5-4e5e-90df-19f9261476cf"
-                }
+                "movies",
+                "23"
               ]
             }
           },
@@ -367,7 +361,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \r\n  \"actorsIds\": [1, 2, 3]\r\n\r\n\r\n}",
+              "raw": "[1, 2, 3]\r\n\r\n",
               "options": {
                 "raw": {
                   "language": "json"
@@ -375,7 +369,7 @@
               }
             },
             "url": {
-              "raw": "http://localhost:8080/api/movies/24",
+              "raw": "http://localhost:8080/api/movies/23",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -384,7 +378,7 @@
               "path": [
                 "api",
                 "movies",
-                "24"
+                "23"
               ]
             }
           },
@@ -428,27 +422,6 @@
       "name": "Genre",
       "item": [
         {
-          "name": "View entity",
-          "id": "893496cf-740e-43c3-bbcc-5745614e22f8",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/api/genres",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "genres"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "Get entity MOVIES",
           "id": "92c62aa6-1a40-4959-88c5-1a0633654451",
           "request": {
@@ -473,6 +446,27 @@
                 "genres",
                 "1",
                 "movies\n"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "View entity",
+          "id": "893496cf-740e-43c3-bbcc-5745614e22f8",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/genres",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "genres"
               ]
             }
           },
@@ -575,28 +569,6 @@
       "name": "Actor",
       "item": [
         {
-          "name": "View entity",
-          "id": "6eba768b-fce8-44f4-9a4c-bbc6e35071bf",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8080/api/actors/83\n",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8080",
-              "path": [
-                "api",
-                "actors",
-                "83\n"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "Get entity MOVIES",
           "id": "0d911687-7c2a-4d1a-8834-65b6a7c2467f",
           "request": {
@@ -614,6 +586,28 @@
                 "actors",
                 "1",
                 "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "View entity",
+          "id": "6eba768b-fce8-44f4-9a4c-bbc6e35071bf",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/actors/83\n",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors",
+                "83\n"
               ]
             }
           },
