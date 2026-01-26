@@ -102,22 +102,15 @@ public class MovieController {
     }
 
     // PATCH MOVIE (fields, genres, actors via IDs)
-    // PATCH /api/movies/24
-    @PatchMapping("/{id}")
-    public Movie updateMovie(
-            @PathVariable Long id,
-            @RequestBody Movie movie,
-            @RequestParam(required = false) Set<Long> genreIds,
-            @RequestParam(required = false) Set<Long> actorIds) {
-        return movieService.updateMovie(id, movie, genreIds, actorIds);
-    }
-
     // ✅ PATCH ADD ACTOR TO MOVIE
-    @PatchMapping("/{movieId}")
-    public Movie addActorToMovie(
-            @PathVariable Long movieId,
+
+    @PatchMapping("/{id}")
+    public MovieResponse updateMovieActors(
+            @PathVariable Long id,
             @RequestBody List<Long> actorIds) {
-        return movieService.updateMovieActors(movieId, actorIds);
+
+        Movie movie = movieService.updateMovieActors(id, actorIds);
+        return movieService.toResponse(movie);
     }
 
     // DELETE

@@ -36,7 +36,7 @@ public class Movie {
     @JoinTable(name = "movie_genres", joinColumns = @JoinColumn(name = "movie_id"), inverseJoinColumns = @JoinColumn(name = "genre_id"))
     private Set<Genre> genres = new HashSet<>();
 
-    @ManyToMany(fetch = FetchType.EAGER)
+    @ManyToMany
     @JoinTable(name = "movie_actors", joinColumns = @JoinColumn(name = "movie_id"), inverseJoinColumns = @JoinColumn(name = "actor_id"))
     private Set<Actor> actors = new HashSet<>();
 
@@ -47,8 +47,6 @@ public class Movie {
         this.title = title;
         this.releaseYear = releaseYear;
         this.duration = duration;
-        this.actors = new HashSet<>();
-        this.genres = new HashSet<>();
     }
 
     public Long getId() {
@@ -85,5 +83,19 @@ public class Movie {
 
     public void setDuration(Integer duration) {
         this.duration = duration;
+    }
+
+    public void setGenres(Set<Genre> genres) {
+        this.genres.clear();
+        if (genres != null) {
+            this.genres.addAll(genres);
+        }
+    }
+
+    public void setActors(Set<Actor> actors) {
+        this.actors.clear();
+        if (actors != null) {
+            this.actors.addAll(actors);
+        }
     }
 }

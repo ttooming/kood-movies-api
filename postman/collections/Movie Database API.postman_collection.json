@@ -361,7 +361,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "[1, 2, 3]\r\n\r\n",
+              "raw": "[11,10]",
               "options": {
                 "raw": {
                   "language": "json"

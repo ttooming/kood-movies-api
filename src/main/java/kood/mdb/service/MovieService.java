@@ -18,6 +18,7 @@ import org.springframework.data.domain.Pageable;
 
 import jakarta.transaction.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -125,6 +126,7 @@ public class MovieService {
     }
 
     // UPDATE MOVIE
+    @Transactional
     public Movie updateMovie(Long id, Movie updateMovie, Set<Long> genreIds, Set<Long> actorIds) {
         Movie existingMovie = getMovieById(id);
 
@@ -141,13 +143,22 @@ public class MovieService {
         }
 
         if (genreIds != null) {
+            Set<Genre> genres = new HashSet<>(genreRepository.findAllById(genreIds));
+            existingMovie.getGenres().forEach(a -> a.getMovies().remove(existingMovie));
             existingMovie.getGenres().clear();
-            existingMovie.getGenres().addAll(genreRepository.findAllById(genreIds));
+            existingMovie.setGenres(genres);
+            genres.forEach(a -> a.getMovies().add(existingMovie));
         }
 
         if (actorIds != null) {
+            Set<Actor> actors = new HashSet<>(actorRepository.findAllById(actorIds));
+            existingMovie.getActors().forEach(a -> a.getMovies().remove(existingMovie));
             existingMovie.getActors().clear();
-            existingMovie.getActors().addAll(actorRepository.findAllById(actorIds));
+            existingMovie.setActors(actors);
+            actors.forEach(a -> a.getMovies().add(existingMovie));
+            System.out.println(existingMovie.getActors().stream()
+                    .map(Actor::getName)
+                    .toList());
         }
 
         return movieRepository.save(existingMovie);
@@ -176,11 +187,14 @@ public class MovieService {
         if (actors.size() != actorIds.size()) {
             throw new ResourceNotFoundException("One or more actors not found");
         }
-
+        movie.getActors().forEach(a -> a.getMovies().remove(movie));
         movie.getActors().clear();
-        movie.getActors().addAll(actors);
 
-        return movie;
+        for (Actor actor : actors) {
+            movie.getActors().add(actor);
+            actor.getMovies().add(movie);
+        }
+        return movieRepository.save(movie);
     }
 
     // DELETE
