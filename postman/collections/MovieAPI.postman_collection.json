@@ -1,0 +1,1038 @@
+{
+  "info": {
+    "_postman_id": "82b401df-009a-47c7-9d25-66a681900731",
+    "name": "MovieAPI",
+    "description": "Comprehensive collection for testing the Movie API (Identity, Catalog, Admin, Resilience).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "id": "e64770aa-d800-45ce-83d3-e673cec41c2f",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"newuser\",\n    \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login (Admin)",
+          "id": "9c284526-44ce-4e79-b4e3-7c2b24adb576",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "e6813833-d796-4d37-8539-ebf2613f99cd"
+    },
+    {
+      "name": "Catalog & Discovery",
+      "item": [
+        {
+          "name": "Get All Movies (Filtered)",
+          "id": "08373d12-922b-4bfd-8a79-fe782ed9a997",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies?startYear=1990&endYear=2025&size=20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "startYear",
+                  "value": "1990"
+                },
+                {
+                  "key": "endYear",
+                  "value": "2025"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Movies (Fuzzy)",
+          "id": "9f64a2c7-9ca4-4820-853e-4ac2f4f2e9f5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies/search?title=matrix",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "title",
+                  "value": "matrix"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Movie Details",
+          "id": "6109dcd7-6e0c-431d-a1b3-d7ec46beaa57",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Actors",
+          "id": "944bb985-cd7f-4beb-be21-d71f80a09c8d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/actors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Actor Details",
+          "id": "d76ed7a5-8d55-4375-adb0-9a2031a697cc",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/actors/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Genres",
+          "id": "bc1ba4d0-3f7a-4b43-89aa-fa17e3c7b362",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/genres",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "genres"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "01317f35-2b00-4e65-90a2-129dff77f9b3"
+    },
+    {
+      "name": "User Actions",
+      "item": [
+        {
+          "name": "Get My Recommendations",
+          "id": "c3f10284-eded-48a2-af52-910b1a5d6933",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies/recommendations",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies",
+                "recommendations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Rate Movie",
+          "id": "31c237a9-1457-42a9-ad1d-8252f53d5603",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies/1/rate?score=5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies",
+                "1",
+                "rate"
+              ],
+              "query": [
+                {
+                  "key": "score",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Watchlist",
+          "id": "b4679cab-0fe2-4f3c-bdd1-cb370d9b1a2b",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies/1/watchlist",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies",
+                "1",
+                "watchlist"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Log Movie View",
+          "id": "ad7cb711-a92f-48e3-9919-c8d9dffe1c7e",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies/1/watch",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies",
+                "1",
+                "watch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Favorite Actor",
+          "id": "10caf518-f19f-4eda-ba5b-0cb270369e4d",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/actors/1/favorite",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors",
+                "1",
+                "favorite"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Watchlist",
+          "id": "31e605f4-3d12-42e2-b9b0-3316784c5ff2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/users/me/watchlist",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "users",
+                "me",
+                "watchlist"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get My History",
+          "id": "87c8c1d4-4de3-418e-af1e-d8f96a8dfa01",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/users/me/history",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "users",
+                "me",
+                "history"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "7d0ef783-156a-4591-b45c-ece9e5f7e64b"
+    },
+    {
+      "name": "Admin: Content Management",
+      "item": [
+        {
+          "name": "Create Movie",
+          "id": "44f82fd1-b77b-4639-8d2f-77b85c5ead47",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Inception\", \"releaseYear\": 2010}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/movies",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Movie",
+          "id": "5cae3d3b-6af8-45e6-aedb-12be8ea0964d",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"description\": \"A dream within a dream\"}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/movies/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Movie",
+          "id": "f0467a70-e18e-4d00-ada0-45ce78c9169d",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/movies/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "movies",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Actor",
+          "id": "245f75d8-e288-4337-b9cd-1868b067f0d8",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Leonardo DiCaprio\"}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/actors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Actor (Safe)",
+          "id": "b0c8bdb3-5e83-4fc3-b4c0-1d0c3e5e3c08",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/actors/1?force=true",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "actors",
+                "1"
+              ],
+              "query": [
+                {
+                  "key": "force",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Genre",
+          "id": "63b20049-1b68-4d94-ae66-26f06d0aea2c",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Sci-Fi\"}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/genres",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "genres"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "4a2b8ee9-fdd3-40d4-940c-d43c892561fd"
+    },
+    {
+      "name": "Admin: User Management",
+      "item": [
+        {
+          "name": "Get All Users",
+          "id": "660cd1a1-fda7-409e-913a-98b42e7b4ecd",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Role",
+          "id": "4dd2ef4c-0820-4bb4-ae7b-7708d1579e1f",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/users/2/role?role=ROLE_ADMIN",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "users",
+                "2",
+                "role"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "ROLE_ADMIN"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "id": "5660caff-dda1-4a1d-bde2-02f9f3507831",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/users/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "users",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "82b97ec9-67ec-412b-8f32-6eaa94129d31"
+    },
+    {
+      "name": "Admin: Operations & Resilience",
+      "item": [
+        {
+          "name": "Export Database (JSON)",
+          "id": "64f183f8-cd79-4d33-8dae-ff26d74d7ea3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/admin/export",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "export"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Import Database (JSON Multipart)",
+          "id": "54f099fa-e709-469c-8c9c-b57223a71664",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/import",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "import"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Recovery Status Dashboard",
+          "id": "238b7ae2-0b65-4697-bc9b-b8dc434a7fe8",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/actuator/recovery",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "actuator",
+                "recovery"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Full Health Status",
+          "id": "354fcc71-ba9b-44f9-9fd3-12618c2fd849",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/actuator/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Application Info",
+          "id": "5a86d444-ab75-4021-bff2-c2da14f61c44",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/actuator/info",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "actuator",
+                "info"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Prometheus Metrics",
+          "id": "25a74c9b-243d-4035-9b1e-6de641b40619",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/actuator/prometheus",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "actuator",
+                "prometheus"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Admin Dashboard Stats",
+          "id": "9b05a08f-5181-46ee-84c1-e6a39df4fb6b",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/admin/dashboard",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "dashboard"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dead Letter Events",
+          "id": "5c2f8741-b6c3-401e-a355-85f2ba07a6ac",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/admin/events/dead-letter",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "events",
+                "dead-letter"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "c466f70b-ed3b-4961-ae5e-e0ef7d07960a"
+    },
+    {
+      "name": "GraphQL API",
+      "item": [
+        {
+          "name": "Query: Get All Movies",
+          "id": "9780dd42-614e-40ae-9085-57afbff8698e",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"{ allMovies(first: 10) { edges { node { id title releaseYear } cursor } pageInfo { hasNextPage endCursor } totalCount } }\"}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "graphql"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Query: Get Movie By ID",
+          "id": "17e08936-9352-48a1-b75e-9ccd4ca8ec5b",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"{ movieById(id: 1) { id title releaseYear actors { name } genres { name } } }\"}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "graphql"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Query: Search Movies",
+          "id": "5277ab94-9651-4e40-a45b-6398d9692bd7",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"{ searchMovies(title: \\\"Matrix\\\") { id title releaseYear } }\"}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "graphql"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Query: Get All Genres",
+          "id": "5b2c2d8e-79b2-4998-93cf-6e2606aea570",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"{ allGenres { id name } }\"}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "graphql"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mutation: Create Movie (Admin)",
+          "id": "abbec032-5341-46b0-a0a8-e9403d4eb6c2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"mutation { createMovie(input: { title: \\\"Test Movie\\\", releaseYear: 2024 }) { id title releaseYear } }\"}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "graphql"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mutation: Delete Movie (Admin)",
+          "id": "8213444a-2958-4254-8ff8-e1947549deec",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"mutation { deleteMovie(id: 99) }\"}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/graphql",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "graphql"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "772bfdfc-f3e1-409e-86e2-04858363b1ca",
+      "description": "GraphQL queries, mutations, and documentation for the Movie API."
+    }
+  ]
+}
